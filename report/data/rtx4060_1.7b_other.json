@@ -1,0 +1,436 @@
+{
+ "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "card_gib": 7.99560546875,
+ "torch": "2.9.1+cu128",
+ "model": "Qwen/Qwen3-ASR-1.7B",
+ "ids": [
+  [
+   "ntuml-test",
+   "ntuml-test-000085"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000033"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000053"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000045"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002511"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002451"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000071"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002336"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000042"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000097"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000056"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002469"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002272"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002329"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002440"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002369"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000027"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000032"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000039"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002300"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000051"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002245"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000092"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000090"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002466"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002380"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002523"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000068"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002406"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002273"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000036"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000055"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002276"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000003"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002422"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002357"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002353"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000095"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002386"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000058"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000038"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002296"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000049"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002225"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002275"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000075"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002394"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000017"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002505"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002507"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002262"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000005"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002486"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000062"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002432"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002383"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002408"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000012"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000040"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000026"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000089"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002256"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000079"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002491"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002483"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000060"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002232"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002497"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000082"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002447"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000065"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000077"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002429"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000074"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000018"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000009"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002358"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002473"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000064"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000061"
+  ]
+ ],
+ "settings": {
+  "static 1": {
+   "seconds": [
+    14.294767280000087,
+    14.305315616000371,
+    14.308184884999719,
+    14.294645486999798
+   ],
+   "rounds": 826,
+   "slots_in_use": 1.0,
+   "peak_gib": 5.47265625,
+   "in_use_gib": 5.60888671875,
+   "fits": true,
+   "texts_differ": 0,
+   "failed": false
+  },
+  "static 8": {
+   "seconds": [
+    3.1594729850003205,
+    3.141596125999058,
+    3.1614751649995014,
+    3.144427094001003
+   ],
+   "rounds": 141,
+   "slots_in_use": 5.872340425531915,
+   "peak_gib": 5.47265625,
+   "in_use_gib": 6.66748046875,
+   "fits": true,
+   "texts_differ": 3,
+   "failed": false
+  },
+  "static 16": {
+   "seconds": [
+    2.1619171319998713,
+    2.1302309459988464,
+    2.160352523000256,
+    2.1361026639988268
+   ],
+   "rounds": 74,
+   "slots_in_use": 11.18918918918919,
+   "peak_gib": 6.009765625,
+   "in_use_gib": 7.26904296875,
+   "fits": true,
+   "texts_differ": 3,
+   "failed": false
+  },
+  "static 24": {
+   "seconds": [
+    1.9053405890008435,
+    1.8796068480005488,
+    1.909861482999986,
+    1.885553730000538
+   ],
+   "rounds": 56,
+   "slots_in_use": 14.732142857142858,
+   "peak_gib": 6.611328125,
+   "in_use_gib": 7.87060546875,
+   "fits": true,
+   "texts_differ": 4,
+   "failed": false
+  },
+  "slots 1x7": {
+   "seconds": [
+    6.457800525999119,
+    6.457468764001533,
+    6.465347201999975,
+    6.468307768000159
+   ],
+   "rounds": 177,
+   "slots_in_use": 1.0,
+   "peak_gib": 5.47265625,
+   "in_use_gib": 5.91162109375,
+   "fits": true,
+   "texts_differ": 3,
+   "failed": false
+  },
+  "slots 16x0": {
+   "seconds": [
+    1.8530503469992254,
+    1.8349408360008965,
+    1.8542959520000295,
+    1.842712138999559
+   ],
+   "rounds": 57,
+   "slots_in_use": 14.526315789473685,
+   "peak_gib": 6.009765625,
+   "in_use_gib": 7.26904296875,
+   "fits": true,
+   "texts_differ": 3,
+   "failed": false
+  },
+  "slots 16x5": {
+   "seconds": [
+    1.2962234129990975,
+    1.2554779750007583,
+    1.306300262998775,
+    1.259794816000067
+   ],
+   "rounds": 15,
+   "slots_in_use": 14.066666666666666,
+   "peak_gib": 6.421875,
+   "in_use_gib": 7.71630859375,
+   "fits": true,
+   "texts_differ": 3,
+   "failed": false
+  }
+ },
+ "draft": "Maxkuo/Qwen3-ASR-1.7B-EchoDraft"
+}

@@ -1,0 +1,734 @@
+{
+ "device": "Apple M5",
+ "mlx": "0.33.0",
+ "model": "Maxkuo/Qwen3-ASR-0.6B-mlx-q8",
+ "draft": "Maxkuo/Qwen3-ASR-0.6B-EchoDraft",
+ "neural_engine": true,
+ "batch": [
+  1,
+  2,
+  4,
+  8,
+  12
+ ],
+ "rest": 1.5,
+ "seconds_of_audio": 718.2151875,
+ "ids": [
+  [
+   "ls-test-other",
+   "test-other-6938-70848-0024"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8463-294828-0003"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1580-141084-0016"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7176-88083-0022"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000496"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-4992-23283-0008"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2094-142345-0059"
+  ],
+  [
+   "ami-en",
+   "ami-en-001455"
+  ],
+  [
+   "ami-en",
+   "ami-en-001945"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000511"
+  ],
+  [
+   "ls-test-other",
+   "test-other-6432-63722-0028"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000858"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000724"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0766W0166"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000025"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-4446-2273-0016"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0915W0314"
+  ],
+  [
+   "ami-en",
+   "ami-en-001535"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000037"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000129"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3080-5032-0024"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-3575-170457-0056"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8461-278226-0004"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-4507-16021-0049"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001177"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8280-266249-0000"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3764-168670-0051"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2414-128292-0012"
+  ],
+  [
+   "ami-en",
+   "ami-en-001622"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0767W0190"
+  ],
+  [
+   "ami-en",
+   "ami-en-001409"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000079"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0915W0220"
+  ],
+  [
+   "ami-en",
+   "ami-en-002034"
+  ],
+  [
+   "ami-en",
+   "ami-en-001909"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2609-157645-0004"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0907W0210"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000136"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0769W0395"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-6829-68771-0019"
+  ],
+  [
+   "ami-en",
+   "ami-en-001800"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000024"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1580-141084-0000"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2609-156975-0027"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8224-274381-0012"
+  ],
+  [
+   "ls-test-other",
+   "test-other-7975-280084-0014"
+  ],
+  [
+   "ls-test-other",
+   "test-other-4350-10919-0004"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000154"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000362"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000035"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000064"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000497"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000195"
+  ],
+  [
+   "ls-test-other",
+   "test-other-7975-280057-0010"
+  ],
+  [
+   "ami-en",
+   "ami-en-001857"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0913W0169"
+  ],
+  [
+   "ami-en",
+   "ami-en-001568"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7021-85628-0007"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000158"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0768W0494"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000887"
+  ],
+  [
+   "ami-en",
+   "ami-en-002085"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2300-131720-0000"
+  ],
+  [
+   "ami-en",
+   "ami-en-002130"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000413"
+  ],
+  [
+   "ami-en",
+   "ami-en-001600"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3080-5040-0026"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0914W0222"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000846"
+  ],
+  [
+   "ami-en",
+   "ami-en-001454"
+  ],
+  [
+   "ami-en",
+   "ami-en-001828"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000417"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0908W0146"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2300-131720-0029"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000018"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0767W0194"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3997-182399-0000"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000072"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0904W0422"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1320-122617-0010"
+  ],
+  [
+   "ami-en",
+   "ami-en-001678"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0905W0282"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3080-5032-0022"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000149"
+  ],
+  [
+   "ls-test-other",
+   "test-other-4294-14317-0004"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000180"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0906W0146"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000935"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0770W0285"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000405"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001100"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000055"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0902W0181"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8555-284449-0006"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001301"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000788"
+  ]
+ ],
+ "runs": [
+  {
+   "name": "slots 12, no draft",
+   "rep": 0,
+   "seconds": 4.075554916867986,
+   "rounds": 229,
+   "slots_in_use": 10.934497816593886,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "slots 12, GPU only",
+   "rep": 0,
+   "seconds": 3.8490958749316633,
+   "rounds": 66,
+   "slots_in_use": 10.848484848484848,
+   "encoded_on_ane": 0
+  },
+  {
+   "name": "slots 12",
+   "rep": 0,
+   "seconds": 3.102802917128429,
+   "rounds": 70,
+   "slots_in_use": 10.214285714285714,
+   "encoded_on_ane": 80
+  },
+  {
+   "name": "static 12",
+   "rep": 0,
+   "seconds": 7.185958957998082
+  },
+  {
+   "name": "slots 4",
+   "rep": 0,
+   "seconds": 3.857398125110194,
+   "rounds": 146,
+   "slots_in_use": 3.8972602739726026,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "static 4",
+   "rep": 0,
+   "seconds": 10.022086665965617
+  },
+  {
+   "name": "static 2",
+   "rep": 0,
+   "seconds": 14.070513542043045
+  },
+  {
+   "name": "slots 2",
+   "rep": 0,
+   "seconds": 5.1176082079764456,
+   "rounds": 286,
+   "slots_in_use": 1.9965034965034965,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 1, no draft",
+   "rep": 0,
+   "seconds": 18.385473707923666,
+   "rounds": 2504,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "static 1",
+   "rep": 0,
+   "seconds": 21.293347958941013
+  },
+  {
+   "name": "slots 1",
+   "rep": 0,
+   "seconds": 8.134816624922678,
+   "rounds": 571,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "slots 1, GPU only",
+   "rep": 0,
+   "seconds": 9.26477066683583,
+   "rounds": 572,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 0
+  },
+  {
+   "name": "slots 12 (by seconds)",
+   "rep": 0,
+   "seconds": 3.1051270831376314,
+   "rounds": 70,
+   "slots_in_use": 10.214285714285714,
+   "encoded_on_ane": 80
+  },
+  {
+   "name": "static by seconds",
+   "rep": 0,
+   "seconds": 7.098774458048865
+  },
+  {
+   "name": "static 8",
+   "rep": 0,
+   "seconds": 7.866726542124525
+  },
+  {
+   "name": "slots 8",
+   "rep": 0,
+   "seconds": 3.1516284588724375,
+   "rounds": 76,
+   "slots_in_use": 7.473684210526316,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "static 4",
+   "rep": 1,
+   "seconds": 10.065758042037487
+  },
+  {
+   "name": "slots 4",
+   "rep": 1,
+   "seconds": 3.8601109159644693,
+   "rounds": 146,
+   "slots_in_use": 3.8972602739726026,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "slots 8",
+   "rep": 1,
+   "seconds": 3.132703375071287,
+   "rounds": 76,
+   "slots_in_use": 7.473684210526316,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "static 8",
+   "rep": 1,
+   "seconds": 7.828615208854899
+  },
+  {
+   "name": "slots 12 (by seconds)",
+   "rep": 1,
+   "seconds": 3.141870707971975,
+   "rounds": 70,
+   "slots_in_use": 10.214285714285714,
+   "encoded_on_ane": 80
+  },
+  {
+   "name": "static by seconds",
+   "rep": 1,
+   "seconds": 7.132432791870087
+  },
+  {
+   "name": "slots 1",
+   "rep": 1,
+   "seconds": 8.152118958067149,
+   "rounds": 571,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "static 1",
+   "rep": 1,
+   "seconds": 21.304639000212774
+  },
+  {
+   "name": "slots 1, GPU only",
+   "rep": 1,
+   "seconds": 9.259966916870326,
+   "rounds": 572,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 0
+  },
+  {
+   "name": "slots 1, no draft",
+   "rep": 1,
+   "seconds": 17.9828230838757,
+   "rounds": 2504,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "static 12",
+   "rep": 1,
+   "seconds": 7.197317958809435
+  },
+  {
+   "name": "slots 12, GPU only",
+   "rep": 1,
+   "seconds": 3.8390277919825166,
+   "rounds": 66,
+   "slots_in_use": 10.848484848484848,
+   "encoded_on_ane": 0
+  },
+  {
+   "name": "slots 12, no draft",
+   "rep": 1,
+   "seconds": 4.2253093749750406,
+   "rounds": 243,
+   "slots_in_use": 10.304526748971194,
+   "encoded_on_ane": 80
+  },
+  {
+   "name": "slots 12",
+   "rep": 1,
+   "seconds": 3.074430082924664,
+   "rounds": 70,
+   "slots_in_use": 10.214285714285714,
+   "encoded_on_ane": 80
+  },
+  {
+   "name": "static 2",
+   "rep": 1,
+   "seconds": 14.049090415937826
+  },
+  {
+   "name": "slots 2",
+   "rep": 1,
+   "seconds": 5.109904083888978,
+   "rounds": 286,
+   "slots_in_use": 1.9965034965034965,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 4",
+   "rep": 2,
+   "seconds": 3.8488745829090476,
+   "rounds": 146,
+   "slots_in_use": 3.8972602739726026,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "static 4",
+   "rep": 2,
+   "seconds": 10.078541208058596
+  },
+  {
+   "name": "static 8",
+   "rep": 2,
+   "seconds": 7.830749458167702
+  },
+  {
+   "name": "slots 8",
+   "rep": 2,
+   "seconds": 3.126777834026143,
+   "rounds": 75,
+   "slots_in_use": 7.573333333333333,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "static 2",
+   "rep": 2,
+   "seconds": 14.070655917050317
+  },
+  {
+   "name": "slots 2",
+   "rep": 2,
+   "seconds": 5.137274916982278,
+   "rounds": 286,
+   "slots_in_use": 1.9965034965034965,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 12, GPU only",
+   "rep": 2,
+   "seconds": 3.862016167026013,
+   "rounds": 66,
+   "slots_in_use": 10.848484848484848,
+   "encoded_on_ane": 0
+  },
+  {
+   "name": "static 12",
+   "rep": 2,
+   "seconds": 7.126657624961808
+  },
+  {
+   "name": "slots 12, no draft",
+   "rep": 2,
+   "seconds": 4.2191812908276916,
+   "rounds": 243,
+   "slots_in_use": 10.304526748971194,
+   "encoded_on_ane": 80
+  },
+  {
+   "name": "slots 12",
+   "rep": 2,
+   "seconds": 3.152019292116165,
+   "rounds": 70,
+   "slots_in_use": 10.214285714285714,
+   "encoded_on_ane": 80
+  },
+  {
+   "name": "slots 12 (by seconds)",
+   "rep": 2,
+   "seconds": 3.133069083793089,
+   "rounds": 70,
+   "slots_in_use": 10.214285714285714,
+   "encoded_on_ane": 80
+  },
+  {
+   "name": "static by seconds",
+   "rep": 2,
+   "seconds": 7.198674208018929
+  },
+  {
+   "name": "slots 1",
+   "rep": 2,
+   "seconds": 8.072543875081465,
+   "rounds": 571,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "static 1",
+   "rep": 2,
+   "seconds": 21.32452362496406
+  },
+  {
+   "name": "slots 1, no draft",
+   "rep": 2,
+   "seconds": 18.414198167156428,
+   "rounds": 2504,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "slots 1, GPU only",
+   "rep": 2,
+   "seconds": 9.292906583053991,
+   "rounds": 572,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 0
+  }
+ ]
+}

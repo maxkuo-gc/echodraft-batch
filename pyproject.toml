@@ -1,0 +1,8 @@
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP", "PTH", "C4"]
+# Short lambdas and compact zips are used on purpose; the segments of a file are always closed by the interpreter.
+ignore = ["B023", "B905", "C408", "E501", "E731", "E741", "PTH123"]

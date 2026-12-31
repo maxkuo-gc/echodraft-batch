@@ -1,0 +1,94 @@
+# EchoDraft-Batch
+
+以 [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) 與 [EchoDraft](https://github.com/maxkuo-gc/echodraft) 同時轉寫多段錄音。EchoDraft 是預測後續 token 的小型草稿模型，這類方法在批次處理時的加速通常有限。EchoDraft-Batch 使批次轉寫的速度在 Apple M5 上達一般批次的 2.22 倍（1.7B）與 2.32 倍（0.6B），在 RTX 4060 Laptop GPU 上達 1.73 倍與 1.69 倍。每個 token 仍由 Qwen 決定。
+
+[English](README.md) · [報告](https://huggingface.co/spaces/Maxkuo/echodraft-batch?lang=zh)
+
+![一般批次中，已結束的片段須等待同組最長的一段；採用補位時，結束的片段立即由下一段遞補](docs/schedule_zh.png)
+
+## 結果
+
+下表為轉寫 96 段、12 分鐘音訊所需的秒數，取自六個中英文測試集，計時範圍為音訊輸入至 token 輸出。一般批次依長度排序後分組解碼，不使用草稿。
+
+### Apple M5
+
+| 批次 | 0.6B 一般批次 | 0.6B EchoDraft-Batch | 0.6B 加速 | 1.7B 一般批次 | 1.7B EchoDraft-Batch | 1.7B 加速 |
+|---|---|---|---|---|---|---|
+| 1 | 21.30 秒 | 8.13 秒 | **2.62 倍** | 47.88 秒 | 18.22 秒 | **2.68 倍** |
+| 2 | 14.07 秒 | 5.12 秒 | **2.75 倍** | 31.06 秒 | 11.15 秒 | **2.79 倍** |
+| 4 | 10.07 秒 | 3.86 秒 | **2.61 倍** | 21.58 秒 | 8.10 秒 | **2.66 倍** |
+| 8 | 7.83 秒 | 3.13 秒 | **2.50 倍** | 15.05 秒 | 6.33 秒 | **2.38 倍** |
+| 12 | 7.19 秒 | 3.10 秒 | **2.32 倍** | 13.13 秒 | 5.91 秒 | **2.22 倍** |
+| 依總長分組 | 7.13 秒 | 3.13 秒 | **2.29 倍** | 12.61 秒 | 6.05 秒 | **2.11 倍** |
+
+「依總長分組」為每組至多 32 段、總長 243 秒，並與 12 個位置比較。
+
+### NVIDIA
+
+| 模型 | 最快的一般批次 | EchoDraft-Batch，16 個位置 | 加速 | 同為 16 段 | 不使用草稿 | 每次一段 |
+|---|---|---|---|---|---|---|
+| 0.6B | 2.95 秒（每批 24 段） | 1.75 秒 | **1.69 倍** | 1.84 倍 | 1.15 倍 | 2.35 倍 |
+| 1.7B | 5.50 秒（每批 24 段） | 3.17 秒 | **1.73 倍** | 1.99 倍 | 1.11 倍 | 2.54 倍 |
+
+加速倍數以兩種做法各自最快且不超出顯示記憶體的設定比較。一般批次與 EchoDraft-Batch 使用相同的 CUDA Graphs 與運算核心。
+
+由於一次驗證多個 token 時捨入結果不同，輸出文字可能與一般批次略有差異。量測方式詳見[報告](https://huggingface.co/spaces/Maxkuo/echodraft-batch?lang=zh)，每次執行的紀錄收錄於 `report/data`。
+
+## 試用
+
+草稿僅適用於訓練時所用的 Qwen3-ASR 權重。官方模型對應的草稿為 [Qwen3-ASR-0.6B-EchoDraft](https://huggingface.co/Maxkuo/Qwen3-ASR-0.6B-EchoDraft) 與 [Qwen3-ASR-1.7B-EchoDraft](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-EchoDraft)。
+
+在 Apple Silicon 上使用 MLX：
+
+```bash
+git clone https://github.com/maxkuo-gc/echodraft-batch && cd echodraft-batch/mac
+uv venv --python 3.12 && uv pip install mlx-qwen3-asr==0.4.4 mlx==0.33.0 soundfile
+hf download Maxkuo/Qwen3-ASR-1.7B-mlx-q8 --local-dir qwen-mlx
+hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
+.venv/bin/python transcribe.py meeting.wav --model qwen-mlx --draft draft --vocab ../vocab/1.7b.json --compare
+```
+
+編碼器亦可在神經網路引擎上執行，12 個位置時約再快 20%。Core ML 需要獨立的環境，模型僅須轉換一次：
+
+```bash
+uv venv .venv-ane --python 3.12 && uv pip install -p .venv-ane coremltools==9.0 safetensors scipy
+.venv-ane/bin/python ane/convert.py qwen-mlx encoder.mlpackage
+.venv/bin/python transcribe.py meeting.wav --model qwen-mlx --draft draft --vocab ../vocab/1.7b.json \
+    --ane encoder.mlpackage --ane-python .venv-ane/bin/python
+```
+
+在 8 GB 以上的 NVIDIA GPU 上使用 PyTorch（Linux 或 WSL）：
+
+```bash
+git clone https://github.com/maxkuo-gc/echodraft-batch && cd echodraft-batch/nvidia
+uv venv --python 3.12 && uv pip install --torch-backend=auto torch==2.9.1 qwen-asr==0.0.6
+hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
+.venv/bin/python transcribe.py meeting.wav --model Qwen/Qwen3-ASR-1.7B --draft draft --vocab ../vocab/1.7b.json
+```
+
+兩個資料夾中的 `bench.py` 可用於在自備的音訊上重複上述量測。
+
+## 運作方式
+
+1. **補位。** 一段結束後，下一段在次一輪遞補其位置。各位置分別記錄進度，因此無須補齊，預測錯誤的內容由後續結果覆寫。
+2. **依硬體決定預測數量。** 在 M5 上，一次驗證 64 個 token 以內的時間相近，因此 12 個位置各預測 4 個。在 RTX 4060 上，1.7B 驗證 1 個 token 需 17 毫秒，128 個需 27 毫秒，因此 16 個位置各預測 5 個。
+3. **同時處理多段的編碼與提示。** 草稿無法縮短這一部分，因此須另外加速。線性層將整組的 token 視為一列，音訊之前的 token 僅計算一次。
+4. **配合硬體特性。** 在 Mac 上，卷積改以矩陣乘法計算，編碼器移至神經網路引擎。在 NVIDIA 上，每一輪解碼與每一組提示各為一張 CUDA Graph，零碎的運算則合併為三個 Triton 運算核心。
+
+| 資料夾 | 內容 |
+|---|---|
+| `mac/` | MLX 與 Core ML：`echodraft_batch/`、`ane/`、`transcribe.py`、`bench.py` |
+| `nvidia/` | PyTorch 與 Triton：`echodraft_batch/`、`transcribe.py`、`bench.py` |
+| `vocab/` | 草稿選字所用的 32,768 個 token，兩種模型大小各一份 |
+| `report/` | 量測結果，以及產生表格與圖片的程式 |
+
+## 限制
+
+- 僅支援貪婪解碼，每段至多 30 秒。
+- 測試時所有錄音均已備妥。若請求陸續到達，位置未必全滿，加速效果將較低。
+- 位置數與預測數量依 M5 與 RTX 4060 Laptop GPU 選定；其他硬體可使用 `bench.py` 重新選擇。
+- 本專案不是 vLLM 或 transformers 的外掛。
+
+## 授權
+
+程式碼採用 [Apache License 2.0](LICENSE)；部分內容依循 Qwen3-ASR 與 mlx-qwen3-asr，見 [NOTICE](NOTICE)。
