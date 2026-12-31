@@ -4,7 +4,9 @@ Transcribe many recordings at once with [Qwen3-ASR](https://github.com/QwenLM/Qw
 
 [繁體中文](README.zh-TW.md) · [Report](https://huggingface.co/spaces/Maxkuo/echodraft-batch)
 
-![Ordinary batching keeps finished segments waiting for the longest one of the group. With slots, a finished segment is replaced at once](docs/schedule_en.png)
+[![Video: how ordinary batching, slots and EchoDraft work](docs/video_en.png)](https://huggingface.co/spaces/Maxkuo/echodraft-batch)
+
+The [report page](https://huggingface.co/spaces/Maxkuo/echodraft-batch) opens with a short video of how it works.
 
 ## Results
 

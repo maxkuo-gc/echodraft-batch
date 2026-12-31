@@ -4,7 +4,9 @@
 
 [English](README.md) · [報告](https://huggingface.co/spaces/Maxkuo/echodraft-batch?lang=zh)
 
-![一般批次中，已結束的片段須等待同組最長的一段；採用補位時，結束的片段立即由下一段遞補](docs/schedule_zh.png)
+[![影片：一般批次、補位與 EchoDraft 的運作方式](docs/video_zh.png)](https://huggingface.co/spaces/Maxkuo/echodraft-batch?lang=zh)
+
+[報告頁](https://huggingface.co/spaces/Maxkuo/echodraft-batch?lang=zh)開頭有一段說明運作方式的短片。
 
 ## 結果
 

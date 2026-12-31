@@ -6,17 +6,14 @@ from pathlib import Path
 
 from summarize import load, ratio
 
-INK, GREY, BASE, OURS, LIGHT = "#222", "#666", "#b4b8bf", "#2f6096", "#e4e6ea"
+INK, GREY, BASE, OURS = "#222", "#666", "#b4b8bf", "#2f6096"
 FONT = "Helvetica Neue, Helvetica, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', Arial, sans-serif"
 WORDS = {
     "en": dict(time="Seconds to transcribe 12 minutes of audio, Apple M5", base="Ordinary batching", ours="Slots with EchoDraft",
-               batch="Segments decoded together", static="Ordinary batching", slots="Slots", wait="Waiting for the longest segment",
-               refill="A finished segment is replaced at once.", clock="time (schematic)", times="x",
-               drafted="In each round, Qwen checks several guesses per slot.",
+               batch="Segments decoded together", times="x",
                nvidia="Seconds to transcribe 12 minutes of audio, RTX 4060 Laptop GPU"),
     "zh": dict(time="轉寫 12 分鐘音訊所需秒數（Apple M5）", base="一般批次", ours="補位與 EchoDraft", batch="同時解碼的段數",
-               static="一般批次", slots="補位", wait="等待最長的一段", refill="一段結束後，立即由下一段遞補。", clock="時間（示意）", times=" 倍",
-               drafted="每一輪由 Qwen 驗證每個位置的多個預測。", nvidia="轉寫 12 分鐘音訊所需秒數（RTX 4060 Laptop GPU）"),
+               times=" 倍", nvidia="轉寫 12 分鐘音訊所需秒數（RTX 4060 Laptop GPU）"),
 }
 
 
@@ -83,48 +80,10 @@ def nvidia(folder, words):
     return pairs(words["nvidia"], panels, words)
 
 
-def schedule(words):
-    """Which slot works on which segment. The lengths are an illustration, not a measurement."""
-    lengths = [3, 5, 6, 10, 4, 7, 8, 9, 2, 6, 5, 7]
-    unit, row, out = 21, 44, []
-
-    def block(x, y, n, fill, label=""):
-        return [f'<rect x="{x + 1}" y="{y}" width="{n * unit - 2:.1f}" height="{row - 10}" rx="4" fill="{fill}"/>',
-                text(x + n * unit / 2, y + 24, label, 18, "#fff" if fill == OURS else INK, "middle")]
-
-    out.append(text(30, 40, words["static"], 24, bold=True))
-    order, x, y0 = sorted(range(12), key=lambda i: lengths[i]), 30, 62
-    for g in range(0, 12, 4):
-        group = order[g : g + 4]
-        longest = max(lengths[i] for i in group)
-        for r, i in enumerate(group):
-            out += block(x, y0 + r * row, lengths[i], BASE, i + 1)
-            if longest > lengths[i]:
-                out += block(x + lengths[i] * unit, y0 + r * row, longest - lengths[i], LIGHT)
-        x += longest * unit + 6
-    end = x
-    out += [f'<rect x="{end + 24}" y="{y0 + 2}" width="30" height="{row - 14}" rx="4" fill="{LIGHT}"/>', text(end + 64, y0 + 24, words["wait"], 20, GREY)]
-    y1 = y0 + 4 * row + 60
-    out.append(text(30, y1 - 22, words["slots"], 24, bold=True))
-    free = [0.0] * 4
-    for i in range(12):
-        r = min(range(4), key=lambda s: (free[s], s))
-        n = lengths[i] / 2.4
-        out += block(30 + free[r] * unit, y1 + r * row, n, OURS, i + 1)
-        free[r] += n
-    right = 30 + max(free) * unit
-    out += [text(right + 30, y1 + 24, words["refill"], 20, GREY), text(right + 30, y1 + 24 + row, words["drafted"], 20, GREY)]
-    bottom = y1 + 4 * row + 14
-    out += [f'<line x1="30" y1="{bottom}" x2="{end}" y2="{bottom}" stroke="#999" stroke-width="1.5"/>',
-            f'<path d="M{end} {bottom - 5} l10 5 l-10 5 z" fill="#999"/>', text(end + 20, bottom + 6, words["clock"], 19, GREY)]
-    return svg(980, bottom + 24, out)
-
-
 if __name__ == "__main__":
     source, target = Path(sys.argv[1]), Path(sys.argv[2])
     target.mkdir(parents=True, exist_ok=True)
     for language, words in WORDS.items():
         (target / f"times_{language}.svg").write_text(times(source, words))
-        (target / f"schedule_{language}.svg").write_text(schedule(words))
         if (source / "rtx4060_1.7b.json").exists():
             (target / f"nvidia_{language}.svg").write_text(nvidia(source, words))
