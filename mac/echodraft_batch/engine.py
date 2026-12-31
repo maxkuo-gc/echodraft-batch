@@ -7,7 +7,7 @@ import numpy as np
 from mlx_qwen3_asr.generate import _detect_repetition, resolve_max_new_tokens
 
 from .front import PromptReader, encode
-from .models import DTYPE
+from .models import DTYPE, pools_of
 
 ENDS = {151643, 151645}
 
@@ -106,6 +106,14 @@ class Reader:
     def encode(self, ids):
         return encode(self.t.encoder, [self.mels[i] if i in self.mels else self.t.mel(self.audios[i]) for i in ids])
 
+    patient = True  # whether to go on decoding when the Neural Engine is not ready, instead of encoding on the GPU
+
+    def late(self, busy):
+        """Whether to come back later: the next features are not ready, and there is other work to do."""
+        if not (self.patient and busy and self.ane and self.head is None and self.todo and not self.waiting):
+            return False
+        return sum(map(self.ane.ready, self.todo)) < min(4, self.group, len(self.todo))
+
     def take(self):
         if self.ane is None:
             ids, self.todo = self.todo[: self.group], self.todo[self.group :]
@@ -137,7 +145,7 @@ class Reader:
 class Engine:
     def __init__(self, target, draft=None, ane=None):
         self.t, self.draft, self.ane = target, draft, ane
-        self.prompts = PromptReader(target)
+        self.prompts, self.pooled = PromptReader(target), True
 
     def transcribe(self, audios, slots=12, guesses=4, group=8):
         """audios: a list of 16 kHz mono float32 arrays, up to 30 seconds each. guesses=0 decodes without the draft.
@@ -155,23 +163,33 @@ class Engine:
         owner = [None] * count
         position, token = np.zeros(count, dtype=np.int32), np.zeros(count, dtype=np.int32)
         free, rounds, busy = list(range(count)), 0, 0
+        typical = 16 * sum(map(len, audios)) / len(audios) / 16000
         while True:
             for slot in free:
                 owner[slot] = None
+            free = sorted(free)
+            while free:
+                filled = False
+                if reader.late(any(i is not None for i in owner)):
+                    break
                 while item := reader.next():
                     index, segment, first = item
                     if first in ENDS:
                         written[index] = []
                         continue
+                    slot = free.pop(0) if segment["length"] > typical else free.pop()  # long segments in front, see pools_of
+                    typical, filled = 0.9 * typical + 0.1 * segment["length"], True
                     cache.fill(slot, segment["keys"], segment["values"])
                     if ahead:
                         ahead.fill(slot, segment, t.audio_start)
                     owner[slot], position[slot], token[slot], written[index] = index, segment["length"], first, [first]
                     break
+                if not filled:
+                    break
             rows = [s for s, i in enumerate(owner) if i is not None]
             if not rows:
                 break
-            if len(rows) < len(owner):  # nothing is waiting any more: drop the empty slots
+            if len(rows) < len(owner) and not reader.todo and not reader.waiting:  # drop the empty slots
                 cache.take(rows)
                 if ahead:
                     ahead.take(rows)
@@ -187,14 +205,19 @@ class Engine:
             cache.ensure(seen)
             reach = mx.array(position)[:, None, None] + mx.arange(n)[None, :, None]
             mask = mx.where(mx.arange(seen)[None, None] <= reach, 0.0, -1e9).astype(DTYPE)[:, None]
+            pools = pools_of([int(p) + n for p in position], [n] * b) if self.pooled else None
             last, kept = t.run(t.embed(ids), mx.array(position), cache.writer(position, n, seen), mask,
-                               draft.keep if draft else (), by_matmul=n > 1)
+                               draft.keep if draft else (), by_matmul=n > 1, pools=pools)
             chosen = t.choose(last)
             mx.eval(chosen, ids)
             chosen, sent = chosen.tolist(), ids.tolist()
-            rounds, busy = rounds + 1, busy + b
+            rounds, busy = rounds + 1, busy + len(rows)
             accepted = []
             for s in range(b):
+                if owner[s] is None:
+                    accepted.append(0)
+                    free.append(s)
+                    continue
                 a = 0
                 while a < n - 1 and sent[s][a + 1] == chosen[s][a]:
                     a += 1

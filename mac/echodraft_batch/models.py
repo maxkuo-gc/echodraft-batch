@@ -50,6 +50,18 @@ def attend(q, k, v, mask, by_matmul):
     return (mx.softmax(scores, axis=-1, precise=True) @ v).reshape(b, heads, n, d)
 
 
+def pools_of(reach, size):
+    """Split the slots into two runs, so that attention over short segments does not cover the places of a long one.
+    reach: places each slot needs; size: rows it sends. Returns [(first slot, last slot + 1, most rows, most places)]."""
+    count = len(reach)
+    pool = lambda a, b: (a, b, max(1, max(size[a:b])), max(1, max(reach[a:b])))
+    cost = lambda a, b: (b - a) * max(reach[a:b]) if a < b else 0
+    cut = min(range(1, count), key=lambda c: cost(0, c) + cost(c, count), default=count)
+    if count < 3 or cost(0, cut) + cost(cut, count) > 0.85 * cost(0, count):
+        return [pool(0, count)]
+    return [pool(0, cut), pool(cut, count)]
+
+
 class Target:
     """Qwen3-ASR with its decoder layers written out, so that a batch can write each row at its own position."""
 
@@ -81,7 +93,7 @@ class Target:
         gate, up = self.gate_up[i](layer.post_attention_layernorm(x))
         return x + layer.mlp.down_proj(nn.silu(gate) * up)
 
-    def run(self, x, offset, store, mask, keep=(), by_matmul=False):
+    def run(self, x, offset, store, mask, keep=(), by_matmul=False, pools=None):
         """x (B, n, width). store(i, k, v) writes layer i's keys and values and returns the ones to attend to.
         Returns the normalized last layer and the raw outputs of the layers in keep (1-based)."""
         b, n, _ = x.shape
@@ -92,7 +104,10 @@ class Target:
             q = self.rope(attention.q_norm(q.reshape(b, n, self.heads, self.head_dim)), offset)
             k = self.rope(attention.k_norm(k.reshape(b, n, self.kv_heads, self.head_dim)), offset)
             k, v = store(i, k, v.reshape(b, n, self.kv_heads, self.head_dim).transpose(0, 2, 1, 3))
-            y = attend(q, k, v, mask, by_matmul)
+            if pools and len(pools) > 1:
+                y = mx.concatenate([attend(q[a:c], k[a:c, :, :far], v[a:c, :, :far], mask[a:c, :, :, :far], by_matmul) for a, c, _, far in pools])
+            else:
+                y = attend(q, k, v, mask, by_matmul)
             x = self.feed_forward(i, x + attention.o_proj(y.transpose(0, 2, 1, 3).reshape(b, n, -1)))
             if i + 1 in keep:
                 kept.append(x)

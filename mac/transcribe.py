@@ -5,6 +5,7 @@
 Recordings longer than 30 seconds are cut at quiet moments, and the pieces of all files share the slots. --compare also
 runs ordinary batching, 8 pieces at a time."""
 import argparse
+import json
 from pathlib import Path
 
 import mlx.core as mx
@@ -16,13 +17,16 @@ from echodraft_batch import static_batch
 from echodraft_batch.ane_encoder import NeuralEngineEncoder
 from echodraft_batch.engine import Engine
 from echodraft_batch.models import EchoDraft, Target
+from echodraft_batch.whole import WholeEngine, WholeHead
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("audio", nargs="+", type=Path)
     p.add_argument("--model", required=True, help="folder of the MLX version of Qwen3-ASR, 8-bit")
-    p.add_argument("--draft", required=True, help="folder of the EchoDraft head made for that model")
+    p.add_argument("--draft", help="folder of the EchoDraft head made for that model")
+    p.add_argument("--full", help="folder of the EchoDraft-Full head made for that model, instead of --draft")
+    p.add_argument("--calibration", help="probabilities of EchoDraft-Full for that model size, from ../calibration")
     p.add_argument("--vocab", help="a shorter list of tokens the draft may guess, faster than the list in the head")
     p.add_argument("--slots", type=int, default=12, help="segments decoded at the same time")
     p.add_argument("--guesses", type=int, default=4, help="tokens the draft guesses per round")
@@ -30,6 +34,8 @@ def main():
     p.add_argument("--ane-python", help="an interpreter with coremltools, for --ane")
     p.add_argument("--compare", action="store_true")
     a = p.parse_args()
+    if bool(a.draft) == bool(a.full) or bool(a.full) != bool(a.calibration):
+        p.error("pass either --draft, or --full and --calibration")
     if bool(a.ane) != bool(a.ane_python):
         p.error("--ane and --ane-python go together")
 
@@ -43,10 +49,13 @@ def main():
     mx.set_cache_limit(256 * 2**20)
     target = Target(a.model)
     ane = NeuralEngineEncoder(a.ane, target.embed.weight.shape[1] * 32 // target.embed.bits, a.ane_python) if a.ane else None
-    engine = Engine(target, EchoDraft(a.draft, target, a.vocab), ane)
+    if a.full:
+        engine, options = WholeEngine(target, WholeHead(a.full, target), json.loads(Path(a.calibration).read_text()), ane), (a.slots,)
+    else:
+        engine, options = Engine(target, EchoDraft(a.draft, target, a.vocab), ane), (a.slots, a.guesses)
     warm = pieces[: 2 * a.slots]
-    engine.transcribe(warm, a.slots, a.guesses)
-    written, stats = engine.transcribe(pieces, a.slots, a.guesses)
+    engine.transcribe(warm, *options)
+    written, stats = engine.transcribe(pieces, *options)
 
     for path in a.audio:
         print(f"== {path}")

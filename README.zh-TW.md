@@ -34,6 +34,30 @@
 
 一般批次採用不超出顯示記憶體的最快批次大小，EchoDraft-Batch 則固定為 16 個位置。一般批次與 EchoDraft-Batch 使用相同的 CUDA Graphs 與運算核心。
 
+### EchoDraft-Full
+
+[EchoDraft-Full](https://huggingface.co/spaces/Maxkuo/echodraft-full?lang=zh) 一次產生整段草稿，而非逐一預測 token。批次處理時，所有片段的候選 token 依機率一併排序，每一輪僅驗證機率最高者，數量由程式依硬體決定。同時處理的段數較少時效益最大。加速倍數以相同大小的一般批次為基準，三種做法於同一次執行中量測。
+
+Apple M5：
+
+| 同時解碼的段數 | 1 | 2 | 4 | 8 | 12 |
+|---|---|---|---|---|---|
+| 0.6B，EchoDraft | 2.64 倍 | 2.75 倍 | 2.65 倍 | 2.55 倍 | 2.40 倍 |
+| 0.6B，EchoDraft-Full | **3.92 倍** | **3.37 倍** | **3.00 倍** | **2.63 倍** | **2.39 倍** |
+| 1.7B，EchoDraft | 2.67 倍 | 2.83 倍 | 2.56 倍 | 2.46 倍 | 2.26 倍 |
+| 1.7B，EchoDraft-Full | **4.14 倍** | **3.57 倍** | **3.13 倍** | **2.61 倍** | **2.31 倍** |
+
+RTX 4060 Laptop GPU：
+
+| 同時解碼的段數 | 1 | 2 | 4 | 8 | 16 |
+|---|---|---|---|---|---|
+| 0.6B，EchoDraft | 2.32 倍 | 2.56 倍 | 2.40 倍 | 2.11 倍 | 1.86 倍 |
+| 0.6B，EchoDraft-Full | **4.04 倍** | **3.94 倍** | **3.14 倍** | **2.45 倍** | **1.97 倍** |
+| 1.7B，EchoDraft | 2.54 倍 | 2.86 倍 | 2.69 倍 | 2.38 倍 | 2.00 倍 |
+| 1.7B，EchoDraft-Full | **4.71 倍** | **4.70 倍** | **3.70 倍** | **2.74 倍** | **2.11 倍** |
+
+Mac 版引擎後來加入兩項改動：長短片段的注意力分開計算，以及在神經網路引擎尚未完成編碼時先繼續解碼，因此 EchoDraft 的數值與前表略有出入。在 M5 上同時處理 12 段較短的台灣華語片段時，EchoDraft-Full 較 EchoDraft 慢 2% 至 6%。
+
 由於一次驗證多個 token 時捨入結果不同，輸出文字可能與一般批次略有差異。量測方式詳見[報告](https://huggingface.co/spaces/Maxkuo/echodraft-batch?lang=zh)，每次執行的紀錄收錄於 `report/data`。
 
 ## 試用
@@ -68,7 +92,16 @@ uv venv --python 3.12 && uv pip install --torch-backend=auto torch==2.9.1 qwen-a
 .venv/bin/python transcribe.py meeting.wav --model Qwen/Qwen3-ASR-1.7B --draft draft --vocab ../vocab/1.7b.json
 ```
 
-兩個資料夾中的 `bench.py` 可用於在自備的音訊上重複上述量測。
+[EchoDraft-Full](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-EchoDraft-Full) 可直接取代草稿，並自行決定預測數量。於 `mac/` 執行：
+
+```bash
+.venv/bin/hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft-Full --local-dir full
+.venv/bin/python transcribe.py meeting.wav --model qwen-mlx --full full --calibration ../calibration/1.7b.json --slots 4
+```
+
+於 `nvidia/` 執行時改用 `--model Qwen/Qwen3-ASR-1.7B`，並先安裝兩個套件：`uv pip install numba threadpoolctl`。
+
+兩個資料夾中的 `bench.py` 可用於在自備的音訊上重複上述量測，`bench_full.py` 則用於 EchoDraft-Full 的量測。
 
 ## 運作方式
 
@@ -79,8 +112,9 @@ uv venv --python 3.12 && uv pip install --torch-backend=auto torch==2.9.1 qwen-a
 
 | 資料夾 | 內容 |
 |---|---|
-| `mac/` | MLX 與 Core ML：`echodraft_batch/`、`ane/`、`transcribe.py`、`bench.py` |
-| `nvidia/` | PyTorch 與 Triton：`echodraft_batch/`、`transcribe.py`、`bench.py` |
+| `mac/` | MLX 與 Core ML：`echodraft_batch/`、`ane/`、`transcribe.py`、`bench.py`、`bench_full.py` |
+| `nvidia/` | PyTorch 與 Triton：`echodraft_batch/`、`transcribe.py`、`bench.py`、`bench_full.py` |
+| `calibration/` | 各模型大小的 EchoDraft-Full 在不同機率下的實際正確率 |
 | `vocab/` | 草稿選字所用的 32,768 個 token，兩種模型大小各一份 |
 | `report/` | 每次量測的結果、M5 結果的統計程式，以及繪圖程式 |
 

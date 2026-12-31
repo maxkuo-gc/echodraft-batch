@@ -1,0 +1,466 @@
+{
+ "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "card_gib": 7.99560546875,
+ "torch": "2.9.1+cu128",
+ "model": "qwen3-asr-0.6b",
+ "ids": [
+  [
+   "ntuml-test",
+   "ntuml-test-000085"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000033"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000053"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000045"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002511"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002451"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000071"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002336"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000042"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000097"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000056"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002469"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002272"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002329"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002440"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002369"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000027"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000032"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000039"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002300"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000051"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002245"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000092"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000090"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002466"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002380"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002523"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000068"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002406"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002273"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000036"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000055"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002276"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000003"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002422"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002357"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002353"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000095"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002386"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000058"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000038"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002296"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000049"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002225"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002275"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000075"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002394"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000017"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002505"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002507"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002262"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000005"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002486"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000062"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002432"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002383"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002408"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000012"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000040"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000026"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000089"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002256"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000079"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002491"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002483"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000060"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002232"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002497"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000082"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002447"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000065"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000077"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002429"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000074"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000018"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000009"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002358"
+  ],
+  [
+   "cv19-zh-tw",
+   "cv19-zh-tw-002473"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000064"
+  ],
+  [
+   "ntuml-test",
+   "ntuml-test-000061"
+  ]
+ ],
+ "settings": {
+  "static 1": {
+   "seconds": [
+    5.944129192997934,
+    5.944083790996956,
+    5.956351703000109,
+    5.949314001001767
+   ],
+   "rounds": 822,
+   "slots_in_use": 1.0,
+   "rows": null,
+   "checks": null,
+   "peak_gib": 2.029296875,
+   "in_use_gib": 3.24755859375,
+   "fits": true,
+   "texts_differ": 0,
+   "failed": false
+  },
+  "slots 1x5": {
+   "seconds": [
+    2.8758148000015353,
+    2.9333660489974136,
+    2.8732769470007042,
+    2.8774232549985754
+   ],
+   "rounds": 208,
+   "slots_in_use": 1.0,
+   "rows": null,
+   "checks": null,
+   "peak_gib": 2.130859375,
+   "in_use_gib": 3.36279296875,
+   "fits": true,
+   "texts_differ": 2,
+   "failed": false
+  },
+  "full 1": {
+   "seconds": [
+    2.059346836002078,
+    2.0537720049978816,
+    2.054165284996998,
+    2.10625832200094
+   ],
+   "rounds": 147,
+   "slots_in_use": null,
+   "rows": 3486,
+   "checks": 147,
+   "peak_gib": 2.56640625,
+   "in_use_gib": 3.78857421875,
+   "fits": true,
+   "texts_differ": 1,
+   "failed": false
+  },
+  "static 16": {
+   "seconds": [
+    1.0033113419995061,
+    0.9966118539996387,
+    1.000598231999902,
+    1.0004575700004352
+   ],
+   "rounds": 71,
+   "slots_in_use": 11.52112676056338,
+   "rows": null,
+   "checks": null,
+   "peak_gib": 3.681640625,
+   "in_use_gib": 4.94091796875,
+   "fits": true,
+   "texts_differ": 3,
+   "failed": false
+  },
+  "slots 16x5": {
+   "seconds": [
+    0.7166221360021154,
+    0.7097118869969563,
+    0.7051925779996964,
+    0.7053973309994035
+   ],
+   "rounds": 21,
+   "slots_in_use": 10.0,
+   "rows": null,
+   "checks": null,
+   "peak_gib": 3.912109375,
+   "in_use_gib": 5.18115234375,
+   "fits": true,
+   "texts_differ": 5,
+   "failed": false
+  },
+  "full 16": {
+   "seconds": [
+    0.6721614680027415,
+    0.6422139649985183,
+    0.6691294880001806,
+    0.650903156001732
+   ],
+   "rounds": 17,
+   "slots_in_use": null,
+   "rows": 1421,
+   "checks": 173,
+   "peak_gib": 3.890625,
+   "in_use_gib": 5.22607421875,
+   "fits": true,
+   "texts_differ": 6,
+   "failed": false
+  },
+  "static 48": {
+   "seconds": [
+    0.7937186009985453,
+    0.7755282060024911,
+    0.7885544639975706,
+    0.775203553999745
+   ],
+   "rounds": 29,
+   "slots_in_use": 28.24137931034483,
+   "rows": null,
+   "checks": null,
+   "peak_gib": 6.013671875,
+   "in_use_gib": 7.27294921875,
+   "fits": true,
+   "texts_differ": 4,
+   "failed": false
+  },
+  "static 64": {
+   "seconds": [
+    0.8164339479990304,
+    0.811243395000929,
+    0.8219463489986083,
+    0.8207713189985952
+   ],
+   "rounds": 27,
+   "slots_in_use": 30.333333333333332,
+   "rows": null,
+   "checks": null,
+   "peak_gib": 7.22265625,
+   "in_use_gib": 7.99560546875,
+   "fits": true,
+   "texts_differ": 4,
+   "failed": false
+  }
+ }
+}

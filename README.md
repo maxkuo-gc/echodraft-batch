@@ -34,6 +34,30 @@ Seconds to transcribe 96 segments with 12 minutes of audio from six English and 
 
 Ordinary batching uses its fastest batch size that fits the card, and EchoDraft-Batch always uses 16 slots. Ordinary batching runs through the same CUDA Graphs and kernels as EchoDraft-Batch.
 
+### EchoDraft-Full
+
+[EchoDraft-Full](https://huggingface.co/spaces/Maxkuo/echodraft-full) drafts the whole utterance at once instead of token by token. In a batch, the candidates of all segments are ranked together by probability, and every round verifies the most probable ones, as many as the hardware verifies well. It gains most with few segments at a time. Speedups are against ordinary batching of the same size, and all three methods were measured in the same run.
+
+Apple M5:
+
+| Segments decoded together | 1 | 2 | 4 | 8 | 12 |
+|---|---|---|---|---|---|
+| 0.6B EchoDraft | 2.64x | 2.75x | 2.65x | 2.55x | 2.40x |
+| 0.6B EchoDraft-Full | **3.92x** | **3.37x** | **3.00x** | **2.63x** | **2.39x** |
+| 1.7B EchoDraft | 2.67x | 2.83x | 2.56x | 2.46x | 2.26x |
+| 1.7B EchoDraft-Full | **4.14x** | **3.57x** | **3.13x** | **2.61x** | **2.31x** |
+
+RTX 4060 Laptop GPU:
+
+| Segments decoded together | 1 | 2 | 4 | 8 | 16 |
+|---|---|---|---|---|---|
+| 0.6B EchoDraft | 2.32x | 2.56x | 2.40x | 2.11x | 1.86x |
+| 0.6B EchoDraft-Full | **4.04x** | **3.94x** | **3.14x** | **2.45x** | **1.97x** |
+| 1.7B EchoDraft | 2.54x | 2.86x | 2.69x | 2.38x | 2.00x |
+| 1.7B EchoDraft-Full | **4.71x** | **4.70x** | **3.70x** | **2.74x** | **2.11x** |
+
+The Mac engine has since gained two changes, separate attention for long and short segments and decoding while the Neural Engine is still encoding, so EchoDraft differs slightly from the first table. With short Taiwanese Mandarin segments, 12 at a time on the M5, EchoDraft-Full is 2% to 6% slower than EchoDraft.
+
 The text can differ slightly from ordinary batching, because verifying several tokens at once rounds numbers differently. The [report](https://huggingface.co/spaces/Maxkuo/echodraft-batch) has the details of the measurements, and `report/data` has every run.
 
 ## Try it
@@ -68,7 +92,16 @@ uv venv --python 3.12 && uv pip install --torch-backend=auto torch==2.9.1 qwen-a
 .venv/bin/python transcribe.py meeting.wav --model Qwen/Qwen3-ASR-1.7B --draft draft --vocab ../vocab/1.7b.json
 ```
 
-`bench.py` in each folder repeats the measurements on your own segments.
+[EchoDraft-Full](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-EchoDraft-Full) takes the place of the draft and chooses the number of guesses by itself. In `mac/`:
+
+```bash
+.venv/bin/hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft-Full --local-dir full
+.venv/bin/python transcribe.py meeting.wav --model qwen-mlx --full full --calibration ../calibration/1.7b.json --slots 4
+```
+
+In `nvidia/`, use `--model Qwen/Qwen3-ASR-1.7B` and install two more packages first: `uv pip install numba threadpoolctl`.
+
+`bench.py` in each folder repeats the measurements on your own segments, and `bench_full.py` those with EchoDraft-Full.
 
 ## How it works
 
@@ -79,8 +112,9 @@ uv venv --python 3.12 && uv pip install --torch-backend=auto torch==2.9.1 qwen-a
 
 | Folder | Contents |
 |---|---|
-| `mac/` | MLX and Core ML: `echodraft_batch/`, `ane/`, `transcribe.py`, `bench.py` |
-| `nvidia/` | PyTorch and Triton: `echodraft_batch/`, `transcribe.py`, `bench.py` |
+| `mac/` | MLX and Core ML: `echodraft_batch/`, `ane/`, `transcribe.py`, `bench.py`, `bench_full.py` |
+| `nvidia/` | PyTorch and Triton: `echodraft_batch/`, `transcribe.py`, `bench.py`, `bench_full.py` |
+| `calibration/` | How often tokens of EchoDraft-Full are right at a given probability, for each model size |
 | `vocab/` | The 32,768 tokens the draft picks from, for each model size |
 | `report/` | Every measurement, a script that summarizes the M5 runs, and the one that draws the figures |
 
