@@ -11,11 +11,11 @@ FONT = "Helvetica Neue, Helvetica, 'PingFang TC', 'Noto Sans TC', 'Microsoft Jhe
 WORDS = {
     "en": dict(time="Seconds to transcribe 12 minutes of audio, Apple M5", base="Ordinary batching", ours="Slots with EchoDraft",
                batch="Segments decoded together", static="Ordinary batching", slots="Slots", wait="Waiting for the longest segment",
-               refill="A finished segment is replaced at once.", clock="time (schematic)", times="x", ours_short="slots",
+               refill="A finished segment is replaced at once.", clock="time (schematic)", times="x",
                drafted="In each round, Qwen checks several guesses per slot.",
                nvidia="Seconds to transcribe 12 minutes of audio, RTX 4060 Laptop GPU"),
     "zh": dict(time="轉寫 12 分鐘音訊所需秒數（Apple M5）", base="一般批次", ours="補位與 EchoDraft", batch="同時解碼的段數",
-               static="一般批次", slots="補位", wait="等待最長的一段", refill="一段結束後，立即由下一段遞補。", clock="時間（示意）", times=" 倍", ours_short="個位置",
+               static="一般批次", slots="補位", wait="等待最長的一段", refill="一段結束後，立即由下一段遞補。", clock="時間（示意）", times=" 倍",
                drafted="每一輪由 Qwen 驗證每個位置的多個預測。", nvidia="轉寫 12 分鐘音訊所需秒數（RTX 4060 Laptop GPU）"),
 }
 
@@ -37,51 +37,50 @@ def column(x, base, width, height, fill):
             f'v{height - r:.1f} z" fill="{fill}"/>')
 
 
-def times(folder, words):
-    panels = [("Qwen3-ASR-0.6B", "m5_0.6b.json"), ("Qwen3-ASR-1.7B", "m5_1.7b.json")]
-    out, width, top, floor = [text(30, 40, words["time"], 26, bold=True)], 1240, 150, 480
+def pairs(title, panels, words):
+    """One panel per model: for every batch size, ordinary batching and slots with EchoDraft side by side.
+    panels: [(name, [(batch, ordinary seconds, our seconds, speedup)])]."""
+    out, top, floor = [text(30, 40, title, 26, bold=True)], 150, 480
     for x, fill, name in ((30, BASE, words["base"]), (260, OURS, words["ours"])):
         out += [f'<rect x="{x}" y="64" width="18" height="18" rx="3" fill="{fill}"/>', text(x + 28, 80, name, 21)]
-    for p, (title, file) in enumerate(panels):
-        data, seconds = load(Path(folder) / file)
+    for p, (name, sizes) in enumerate(panels):
         left = 30 + p * 610
-        middle = lambda n: statistics.median(seconds[n].values())
-        most = max(middle(f"static {b}") for b in data["batch"])
-        scale = (floor - top - 40) / most
-        out.append(text(left, 128, title, 23, bold=True))
+        scale = (floor - top - 40) / max(base for _, base, _, _ in sizes)
+        out.append(text(left, 128, name, 23, bold=True))
         out.append(f'<line x1="{left}" y1="{floor}" x2="{left + 560}" y2="{floor}" stroke="#999" stroke-width="1.5"/>')
-        for j, b in enumerate(data["batch"]):
+        for j, (batch, base, ours, speed) in enumerate(sizes):
             x = left + 10 + j * 112
-            for k, (name, fill) in enumerate(((f"static {b}", BASE), (f"slots {b}", OURS))):
-                v = middle(name)
+            for k, (v, fill) in enumerate(((base, BASE), (ours, OURS))):
                 out.append(column(x + k * 46, floor, 44, v * scale, fill))
                 out.append(text(x + k * 46 + 22, floor - v * scale - 8, f"{v:.1f}", 18, INK, "middle"))
-            speed = statistics.median(ratio(seconds, f"static {b}", f"slots {b}"))
-            out += [text(x + 45, floor + 28, b, 21, INK, "middle"), text(x + 45, floor + 58, f"{speed:.2f}{words['times']}", 21, OURS, "middle", True)]
+            out += [text(x + 45, floor + 28, batch, 21, INK, "middle"),
+                    text(x + 45, floor + 58, f"{speed:.2f}{words['times']}", 21, OURS, "middle", True)]
         out.append(text(left + 280, floor + 92, words["batch"], 20, GREY, "middle"))
-    return svg(width, 590, out)
+    return svg(1240, 590, out)
+
+
+def times(folder, words):
+    panels = []
+    for name, file in (("Qwen3-ASR-0.6B", "m5_0.6b.json"), ("Qwen3-ASR-1.7B", "m5_1.7b.json")):
+        data, seconds = load(Path(folder) / file)
+        middle = lambda n: statistics.median(seconds[n].values())
+        panels.append((name, [(b, middle(f"static {b}"), middle(f"slots {b}"),
+                               statistics.median(ratio(seconds, f"static {b}", f"slots {b}"))) for b in data["batch"]]))
+    return pairs(words["time"], panels, words)
 
 
 def nvidia(folder, words):
-    """Ordinary batching of every size that fits the card, next to 16 slots."""
-    out, width, top, floor = [text(30, 40, words["nvidia"], 26, bold=True)], 1240, 150, 480
-    for x, fill, name in ((30, BASE, words["base"]), (260, OURS, words["ours"])):
-        out += [f'<rect x="{x}" y="64" width="18" height="18" rx="3" fill="{fill}"/>', text(x + 28, 80, name, 21)]
-    for p, (title, file) in enumerate((("Qwen3-ASR-0.6B", "rtx4060_0.6b.json"), ("Qwen3-ASR-1.7B", "rtx4060_1.7b.json"))):
+    panels = []
+    for name, file in (("Qwen3-ASR-0.6B", "rtx4060_0.6b.json"), ("Qwen3-ASR-1.7B", "rtx4060_1.7b.json")):
         runs = json.loads((Path(folder) / file).read_text())["settings"]
-        middle = {name: statistics.median(r["seconds"]) for name, r in runs.items() if r["fits"]}
-        bars = [(n, BASE) for n in middle if n.startswith("static")] + [("slots 16x5", OURS)]
-        left, step = 30 + p * 610, 560 / len(bars)
-        scale = (floor - top - 40) / max(middle[n] for n, _ in bars)
-        out.append(text(left, 128, title, 23, bold=True))
-        out.append(f'<line x1="{left}" y1="{floor}" x2="{left + 560}" y2="{floor}" stroke="#999" stroke-width="1.5"/>')
-        for j, (n, fill) in enumerate(bars):
-            x, v = left + j * step + (step - 56) / 2, middle[n]
-            out += [column(x, floor, 56, v * scale, fill), text(x + 28, floor - v * scale - 8, f"{v:.1f}", 18, INK, "middle")]
-            label = n.split()[1] if fill == BASE else f"16 {words['ours_short']}"
-            out.append(text(x + 28, floor + 28, label, 21, INK if fill == BASE else OURS, "middle", fill == OURS))
-        out.append(text(left + 280, floor + 64, words["batch"], 20, GREY, "middle"))
-    return svg(width, 562, out)
+        middle = {n: statistics.median(r["seconds"]) for n, r in runs.items() if r["fits"]}
+        sizes = []
+        for ours in ("1x7", "2x7", "4x7", "8x7", "16x5"):
+            batch = ours.split("x")[0]
+            base, v = middle[f"static {batch}"], middle[f"slots {ours}"]
+            sizes.append((batch, base, v, base / v))
+        panels.append((name, sizes))
+    return pairs(words["nvidia"], panels, words)
 
 
 def schedule(words):

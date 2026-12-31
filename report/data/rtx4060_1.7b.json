@@ -405,6 +405,38 @@
    "texts_differ": 0,
    "failed": false
   },
+  "static 2": {
+   "seconds": [
+    23.618319443001383,
+    23.607698578000054,
+    23.677571238000382,
+    23.6596518919996
+   ],
+   "rounds": 1392,
+   "slots_in_use": 1.7722701149425288,
+   "peak_gib": 5.47265625,
+   "in_use_gib": 6.34521484375,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false,
+   "note": "measured in a second session with the same program"
+  },
+  "static 4": {
+   "seconds": [
+    14.332711405999362,
+    14.328295859000718,
+    14.363419959998282,
+    14.354685735999738
+   ],
+   "rounds": 771,
+   "slots_in_use": 3.1997405966277563,
+   "peak_gib": 5.47265625,
+   "in_use_gib": 6.51513671875,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false,
+   "note": "measured in a second session with the same program"
+  },
   "static 8": {
    "seconds": [
     9.03291923100005,
@@ -496,6 +528,54 @@
    "fits": true,
    "texts_differ": 6,
    "failed": false
+  },
+  "slots 2x7": {
+   "seconds": [
+    8.29710832300043,
+    8.287099997000041,
+    8.32403075900038,
+    8.297867761000816
+   ],
+   "rounds": 269,
+   "slots_in_use": 2.0,
+   "peak_gib": 5.47265625,
+   "in_use_gib": 6.68701171875,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false,
+   "note": "measured in a second session with the same program"
+  },
+  "slots 4x7": {
+   "seconds": [
+    5.3637104379995435,
+    5.326842618998853,
+    5.3442600819998916,
+    5.343934829999853
+   ],
+   "rounds": 136,
+   "slots_in_use": 3.963235294117647,
+   "peak_gib": 5.615234375,
+   "in_use_gib": 6.90966796875,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false,
+   "note": "measured in a second session with the same program"
+  },
+  "slots 8x7": {
+   "seconds": [
+    3.8191774990009435,
+    3.793879992001166,
+    3.8020143220001046,
+    3.78987854099978
+   ],
+   "rounds": 69,
+   "slots_in_use": 7.797101449275362,
+   "peak_gib": 5.98828125,
+   "in_use_gib": 7.28271484375,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false,
+   "note": "measured in a second session with the same program"
   },
   "slots 16x0": {
    "seconds": [
