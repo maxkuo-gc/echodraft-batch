@@ -1,6 +1,6 @@
 # EchoDraft-Batch
 
-以 [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) 與 [EchoDraft](https://github.com/maxkuo-gc/echodraft) 同時轉寫多段錄音。EchoDraft 是預測後續 token 的小型草稿模型，這類方法在批次處理時的加速通常有限。EchoDraft-Batch 使批次轉寫的速度在 Apple M5 上達一般批次的 2.22 倍（1.7B）與 2.32 倍（0.6B），在 RTX 4060 Laptop GPU 上達 1.73 倍與 1.69 倍。每個 token 仍由 Qwen 決定。
+以 [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) 與 [EchoDraft](https://github.com/maxkuo-gc/echodraft) 同時轉寫多段錄音。EchoDraft 是預測後續 token 的小型草稿模型，這類方法在批次處理時的加速通常有限。EchoDraft-Batch 使批次轉寫的速度在 Apple M5 上達一般批次的 2.22 倍（1.7B）與 2.32 倍（0.6B），在 RTX 4060 Laptop GPU 上達 1.64 倍與 1.69 倍。每個 token 仍由 Qwen 決定。
 
 [English](README.md) · [報告](https://huggingface.co/spaces/Maxkuo/echodraft-batch?lang=zh)
 
@@ -28,9 +28,9 @@
 | 模型 | 最快的一般批次 | EchoDraft-Batch，16 個位置 | 加速 | 同為 16 段 | 不使用草稿 | 每次一段 |
 |---|---|---|---|---|---|---|
 | 0.6B | 2.95 秒（每批 24 段） | 1.75 秒 | **1.69 倍** | 1.84 倍 | 1.15 倍 | 2.35 倍 |
-| 1.7B | 5.50 秒（每批 24 段） | 3.17 秒 | **1.73 倍** | 1.99 倍 | 1.11 倍 | 2.54 倍 |
+| 1.7B | 5.19 秒（每批 32 段） | 3.17 秒 | **1.64 倍** | 1.99 倍 | 1.05 倍 | 2.54 倍 |
 
-加速倍數以兩種做法各自最快且不超出顯示記憶體的設定比較。一般批次與 EchoDraft-Batch 使用相同的 CUDA Graphs 與運算核心。
+一般批次採用不超出顯示記憶體的最快批次大小，EchoDraft-Batch 則固定為 16 個位置。一般批次與 EchoDraft-Batch 使用相同的 CUDA Graphs 與運算核心。
 
 由於一次驗證多個 token 時捨入結果不同，輸出文字可能與一般批次略有差異。量測方式詳見[報告](https://huggingface.co/spaces/Maxkuo/echodraft-batch?lang=zh)，每次執行的紀錄收錄於 `report/data`。
 
@@ -43,8 +43,8 @@
 ```bash
 git clone https://github.com/maxkuo-gc/echodraft-batch && cd echodraft-batch/mac
 uv venv --python 3.12 && uv pip install mlx-qwen3-asr==0.4.4 mlx==0.33.0 soundfile
-hf download Maxkuo/Qwen3-ASR-1.7B-mlx-q8 --local-dir qwen-mlx
-hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
+.venv/bin/hf download Maxkuo/Qwen3-ASR-1.7B-mlx-q8 --local-dir qwen-mlx
+.venv/bin/hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
 .venv/bin/python transcribe.py meeting.wav --model qwen-mlx --draft draft --vocab ../vocab/1.7b.json --compare
 ```
 
@@ -62,7 +62,7 @@ uv venv .venv-ane --python 3.12 && uv pip install -p .venv-ane coremltools==9.0 
 ```bash
 git clone https://github.com/maxkuo-gc/echodraft-batch && cd echodraft-batch/nvidia
 uv venv --python 3.12 && uv pip install --torch-backend=auto torch==2.9.1 qwen-asr==0.0.6
-hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
+.venv/bin/hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
 .venv/bin/python transcribe.py meeting.wav --model Qwen/Qwen3-ASR-1.7B --draft draft --vocab ../vocab/1.7b.json
 ```
 
@@ -71,7 +71,7 @@ hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
 ## 運作方式
 
 1. **補位。** 一段結束後，下一段在次一輪遞補其位置。各位置分別記錄進度，因此無須補齊，預測錯誤的內容由後續結果覆寫。
-2. **依硬體決定預測數量。** 在 M5 上，一次驗證 64 個 token 以內的時間相近，因此 12 個位置各預測 4 個。在 RTX 4060 上，1.7B 驗證 1 個 token 需 17 毫秒，128 個需 27 毫秒，因此 16 個位置各預測 5 個。
+2. **依硬體決定預測數量。** 在 M5 上，一次驗證 64 個 token 以內時，時間增加有限，超過後則明顯躍升，因此 12 個位置各預測 4 個。在 RTX 4060 上，1.7B 驗證 1 個 token 需 17 毫秒，128 個需 27 毫秒，因此 16 個位置各預測 5 個。
 3. **同時處理多段的編碼與提示。** 草稿無法縮短這一部分，因此須另外加速。線性層將整組的 token 視為一列，音訊之前的 token 僅計算一次。
 4. **配合硬體特性。** 在 Mac 上，卷積改以矩陣乘法計算，編碼器移至神經網路引擎。在 NVIDIA 上，每一輪解碼與每一組提示各為一張 CUDA Graph，零碎的運算則合併為三個 Triton 運算核心。
 
@@ -80,13 +80,13 @@ hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
 | `mac/` | MLX 與 Core ML：`echodraft_batch/`、`ane/`、`transcribe.py`、`bench.py` |
 | `nvidia/` | PyTorch 與 Triton：`echodraft_batch/`、`transcribe.py`、`bench.py` |
 | `vocab/` | 草稿選字所用的 32,768 個 token，兩種模型大小各一份 |
-| `report/` | 量測結果，以及產生表格與圖片的程式 |
+| `report/` | 每次量測的結果、M5 結果的統計程式，以及繪圖程式 |
 
 ## 限制
 
 - 僅支援貪婪解碼，每段至多 30 秒。
 - 測試時所有錄音均已備妥。若請求陸續到達，位置未必全滿，加速效果將較低。
-- 位置數與預測數量依 M5 與 RTX 4060 Laptop GPU 選定；其他硬體可使用 `bench.py` 重新選擇。
+- 位置數與預測數量依 M5 與 RTX 4060 Laptop GPU 選定，其他硬體應重新量測：NVIDIA 版可用 `nvidia/bench.py --slots` 比較各組設定，Mac 版的上限為 `mac/bench.py` 中的 `ROWS`。
 - 本專案不是 vLLM 或 transformers 的外掛。
 
 ## 授權

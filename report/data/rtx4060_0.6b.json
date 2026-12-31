@@ -465,6 +465,22 @@
    "texts_differ": 18,
    "failed": false
   },
+  "static 48": {
+   "seconds": [
+    3.1462276549991657,
+    3.1433921759999066,
+    3.152039798998885,
+    3.1250250050015893
+   ],
+   "rounds": 120,
+   "slots_in_use": 20.9,
+   "peak_gib": 6.162109375,
+   "in_use_gib": 7.42138671875,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false,
+   "note": "measured in a second session with the same program"
+  },
   "slots 1x7": {
    "seconds": [
     7.272065078000196,

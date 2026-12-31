@@ -1,6 +1,6 @@
 # EchoDraft-Batch
 
-Transcribe many recordings at once with [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) and [EchoDraft](https://github.com/maxkuo-gc/echodraft), a small draft model that guesses the next tokens. A draft usually gains little in a batch. Here it makes batches 2.22 (1.7B) and 2.32 (0.6B) times as fast on an Apple M5, and 1.73 and 1.69 times on an RTX 4060 Laptop GPU. Qwen still decides every token.
+Transcribe many recordings at once with [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) and [EchoDraft](https://github.com/maxkuo-gc/echodraft), a small draft model that guesses the next tokens. A draft alone usually gains little in a batch. EchoDraft-Batch makes batches 2.22 (1.7B) and 2.32 (0.6B) times as fast on an Apple M5, and 1.64 and 1.69 times on an RTX 4060 Laptop GPU, compared with ordinary batching. Qwen still decides every token.
 
 [繁體中文](README.zh-TW.md) · [Report](https://huggingface.co/spaces/Maxkuo/echodraft-batch)
 
@@ -28,9 +28,9 @@ Seconds to transcribe 96 segments with 12 minutes of audio from six English and 
 | Model | Fastest ordinary batch | EchoDraft-Batch, 16 slots | Speedup | Against a batch of 16 | Without the draft | One segment at a time |
 |---|---|---|---|---|---|---|
 | 0.6B | 2.95 s (batch of 24) | 1.75 s | **1.69x** | 1.84x | 1.15x | 2.35x |
-| 1.7B | 5.50 s (batch of 24) | 3.17 s | **1.73x** | 1.99x | 1.11x | 2.54x |
+| 1.7B | 5.19 s (batch of 32) | 3.17 s | **1.64x** | 1.99x | 1.05x | 2.54x |
 
-The speedup compares the fastest setting of each side that fits the card. Ordinary batching runs through the same CUDA Graphs and kernels as EchoDraft-Batch.
+Ordinary batching uses its fastest batch size that fits the card, and EchoDraft-Batch always uses 16 slots. Ordinary batching runs through the same CUDA Graphs and kernels as EchoDraft-Batch.
 
 The text can differ slightly from ordinary batching, because verifying several tokens at once rounds numbers differently. The [report](https://huggingface.co/spaces/Maxkuo/echodraft-batch) has the details of the measurements, and `report/data` has every run.
 
@@ -43,8 +43,8 @@ On Apple Silicon, with MLX:
 ```bash
 git clone https://github.com/maxkuo-gc/echodraft-batch && cd echodraft-batch/mac
 uv venv --python 3.12 && uv pip install mlx-qwen3-asr==0.4.4 mlx==0.33.0 soundfile
-hf download Maxkuo/Qwen3-ASR-1.7B-mlx-q8 --local-dir qwen-mlx
-hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
+.venv/bin/hf download Maxkuo/Qwen3-ASR-1.7B-mlx-q8 --local-dir qwen-mlx
+.venv/bin/hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
 .venv/bin/python transcribe.py meeting.wav --model qwen-mlx --draft draft --vocab ../vocab/1.7b.json --compare
 ```
 
@@ -62,7 +62,7 @@ On an NVIDIA GPU with 8 GB or more, with PyTorch on Linux or WSL:
 ```bash
 git clone https://github.com/maxkuo-gc/echodraft-batch && cd echodraft-batch/nvidia
 uv venv --python 3.12 && uv pip install --torch-backend=auto torch==2.9.1 qwen-asr==0.0.6
-hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
+.venv/bin/hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
 .venv/bin/python transcribe.py meeting.wav --model Qwen/Qwen3-ASR-1.7B --draft draft --vocab ../vocab/1.7b.json
 ```
 
@@ -71,8 +71,8 @@ hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
 ## How it works
 
 1. **Slots.** A segment that ends is replaced by the next one in the following round. Every slot keeps its own position, so nothing is padded and rejected guesses are overwritten.
-2. **As many guesses as the chip verifies for free.** On an M5 one pass costs about the same for up to 64 tokens, so 12 slots get 4 guesses each. On an RTX 4060 a pass takes 17 ms for one token and 27 ms for 128 (1.7B), so 16 slots get 5.
-3. **Encoder and prompts for several segments at once.** A draft does not shorten this part, so it has to be fast. Linear layers see the tokens of a group as one row, and the tokens before the audio are read once.
+2. **As many guesses as the hardware verifies cheaply.** On an M5 the time of one pass grows slowly up to 64 tokens and then jumps, so 12 slots get 4 guesses each. On an RTX 4060 a pass takes 17 ms for one token and 27 ms for 128 (1.7B), so 16 slots get 5.
+3. **Encoder and prompts for several segments at once.** A draft does not shorten this part, so it has to be fast. Linear layers see the tokens of a group as one long row, and the tokens before the audio are read once.
 4. **What the hardware does well.** On the Mac, convolutions become matrix products and the encoder moves to the Neural Engine. On NVIDIA, each round and each group of prompts is one CUDA Graph, and small operations are merged into three Triton kernels.
 
 | Folder | Contents |
@@ -80,13 +80,13 @@ hf download Maxkuo/Qwen3-ASR-1.7B-EchoDraft --local-dir draft
 | `mac/` | MLX and Core ML: `echodraft_batch/`, `ane/`, `transcribe.py`, `bench.py` |
 | `nvidia/` | PyTorch and Triton: `echodraft_batch/`, `transcribe.py`, `bench.py` |
 | `vocab/` | The 32,768 tokens the draft picks from, for each model size |
-| `report/` | The measurements and the scripts that make the tables and figures |
+| `report/` | Every measurement, a script that summarizes the M5 runs, and the one that draws the figures |
 
 ## Limits
 
 - Greedy decoding, segments of up to 30 seconds.
 - All recordings are available from the start. With requests that arrive over time, the slots are not always full and the gain is smaller.
-- The number of slots and guesses was chosen on an M5 and an RTX 4060 Laptop GPU. `bench.py` finds them for other hardware.
+- The numbers of slots and guesses were chosen on an M5 and an RTX 4060 Laptop GPU and should be measured again on other hardware: `nvidia/bench.py --slots` compares settings, and on the Mac the limit is `ROWS` in `mac/bench.py`.
 - It is not a plugin for vLLM or transformers.
 
 ## License

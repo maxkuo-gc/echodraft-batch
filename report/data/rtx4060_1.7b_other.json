@@ -386,6 +386,38 @@
    "texts_differ": 4,
    "failed": false
   },
+  "static 32": {
+   "seconds": [
+    1.7177403709993087,
+    1.6985146550014179,
+    1.7179909110000153,
+    1.7052852169999824
+   ],
+   "rounds": 44,
+   "slots_in_use": 18.75,
+   "peak_gib": 7.21484375,
+   "in_use_gib": 7.99560546875,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false,
+   "note": "measured in a second session with the same program"
+  },
+  "static 48": {
+   "seconds": [
+    7.614037507999456,
+    7.571128499999759,
+    7.5550290510000195,
+    7.530351456998687
+   ],
+   "rounds": 31,
+   "slots_in_use": 26.70967741935484,
+   "peak_gib": 8.41796875,
+   "in_use_gib": 7.99560546875,
+   "fits": false,
+   "texts_differ": null,
+   "failed": false,
+   "note": "measured in a second session with the same program"
+  },
   "slots 1x7": {
    "seconds": [
     6.457800525999119,
