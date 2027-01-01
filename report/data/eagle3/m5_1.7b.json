@@ -1,0 +1,885 @@
+{
+ "device": "Apple M5",
+ "mlx": "0.33.0",
+ "model": "Maxkuo/Qwen3-ASR-1.7B-mlx-q8",
+ "draft": "Maxkuo/Qwen3-ASR-1.7B-EchoDraft",
+ "neural_engine": true,
+ "batch": [
+  1,
+  2,
+  4,
+  8,
+  12
+ ],
+ "rest": 1.5,
+ "seconds_of_audio": 718.2151875,
+ "ids": [
+  [
+   "ls-test-other",
+   "test-other-6938-70848-0024"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8463-294828-0003"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1580-141084-0016"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7176-88083-0022"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000496"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-4992-23283-0008"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2094-142345-0059"
+  ],
+  [
+   "ami-en",
+   "ami-en-001455"
+  ],
+  [
+   "ami-en",
+   "ami-en-001945"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000511"
+  ],
+  [
+   "ls-test-other",
+   "test-other-6432-63722-0028"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000858"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000724"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0766W0166"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000025"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-4446-2273-0016"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0915W0314"
+  ],
+  [
+   "ami-en",
+   "ami-en-001535"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000037"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000129"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3080-5032-0024"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-3575-170457-0056"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8461-278226-0004"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-4507-16021-0049"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001177"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8280-266249-0000"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3764-168670-0051"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2414-128292-0012"
+  ],
+  [
+   "ami-en",
+   "ami-en-001622"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0767W0190"
+  ],
+  [
+   "ami-en",
+   "ami-en-001409"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000079"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0915W0220"
+  ],
+  [
+   "ami-en",
+   "ami-en-002034"
+  ],
+  [
+   "ami-en",
+   "ami-en-001909"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2609-157645-0004"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0907W0210"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000136"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0769W0395"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-6829-68771-0019"
+  ],
+  [
+   "ami-en",
+   "ami-en-001800"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000024"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1580-141084-0000"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2609-156975-0027"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8224-274381-0012"
+  ],
+  [
+   "ls-test-other",
+   "test-other-7975-280084-0014"
+  ],
+  [
+   "ls-test-other",
+   "test-other-4350-10919-0004"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000154"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000362"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000035"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000064"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000497"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000195"
+  ],
+  [
+   "ls-test-other",
+   "test-other-7975-280057-0010"
+  ],
+  [
+   "ami-en",
+   "ami-en-001857"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0913W0169"
+  ],
+  [
+   "ami-en",
+   "ami-en-001568"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7021-85628-0007"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000158"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0768W0494"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000887"
+  ],
+  [
+   "ami-en",
+   "ami-en-002085"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2300-131720-0000"
+  ],
+  [
+   "ami-en",
+   "ami-en-002130"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000413"
+  ],
+  [
+   "ami-en",
+   "ami-en-001600"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3080-5040-0026"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0914W0222"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000846"
+  ],
+  [
+   "ami-en",
+   "ami-en-001454"
+  ],
+  [
+   "ami-en",
+   "ami-en-001828"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000417"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0908W0146"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2300-131720-0029"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000018"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0767W0194"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3997-182399-0000"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000072"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0904W0422"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1320-122617-0010"
+  ],
+  [
+   "ami-en",
+   "ami-en-001678"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0905W0282"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3080-5032-0022"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000149"
+  ],
+  [
+   "ls-test-other",
+   "test-other-4294-14317-0004"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000180"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0906W0146"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000935"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0770W0285"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000405"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001100"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000055"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0902W0181"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8555-284449-0006"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001301"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000788"
+  ]
+ ],
+ "runs": [
+  {
+   "name": "slots 4",
+   "rep": 0,
+   "seconds": 8.113916458096355,
+   "rounds": 135,
+   "slots_in_use": 3.977777777777778,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "eagle3 4x7",
+   "rep": 0,
+   "seconds": 8.579724999843165,
+   "rounds": 143,
+   "slots_in_use": 3.972027972027972,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "eagle3 2x7",
+   "rep": 0,
+   "seconds": 11.669789582956582,
+   "rounds": 285,
+   "slots_in_use": 2.0,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 2",
+   "rep": 0,
+   "seconds": 11.074396541109309,
+   "rounds": 269,
+   "slots_in_use": 2.0,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "eagle3 1x9",
+   "rep": 0,
+   "seconds": 19.32948954193853,
+   "rounds": 520,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "slots 1",
+   "rep": 0,
+   "seconds": 18.37213687505573,
+   "rounds": 538,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "eagle3 12x4",
+   "rep": 0,
+   "seconds": 6.256859665969387,
+   "rounds": 71,
+   "slots_in_use": 9.887323943661972,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "slots 12",
+   "rep": 0,
+   "seconds": 5.842008791165426,
+   "rounds": 65,
+   "slots_in_use": 10.615384615384615,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 8x7",
+   "rep": 0,
+   "seconds": 6.727105541853234,
+   "rounds": 81,
+   "slots_in_use": 7.0246913580246915,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "slots 8",
+   "rep": 0,
+   "seconds": 6.359504374908283,
+   "rounds": 72,
+   "slots_in_use": 7.458333333333333,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 4x7",
+   "rep": 1,
+   "seconds": 8.591879290994257,
+   "rounds": 143,
+   "slots_in_use": 3.972027972027972,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "slots 4",
+   "rep": 1,
+   "seconds": 8.122575875138864,
+   "rounds": 135,
+   "slots_in_use": 3.977777777777778,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "eagle3 8x7",
+   "rep": 1,
+   "seconds": 7.0318128750659525,
+   "rounds": 81,
+   "slots_in_use": 7.0246913580246915,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "slots 8",
+   "rep": 1,
+   "seconds": 6.252058708108962,
+   "rounds": 72,
+   "slots_in_use": 7.458333333333333,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 12x4",
+   "rep": 1,
+   "seconds": 6.176412125118077,
+   "rounds": 71,
+   "slots_in_use": 9.887323943661972,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "slots 12",
+   "rep": 1,
+   "seconds": 5.782531499862671,
+   "rounds": 65,
+   "slots_in_use": 10.615384615384615,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 1x9",
+   "rep": 1,
+   "seconds": 18.909471542108804,
+   "rounds": 520,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "slots 1",
+   "rep": 1,
+   "seconds": 17.69787858403288,
+   "rounds": 538,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "eagle3 2x7",
+   "rep": 1,
+   "seconds": 12.13435258390382,
+   "rounds": 285,
+   "slots_in_use": 2.0,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 2",
+   "rep": 1,
+   "seconds": 10.648069082992151,
+   "rounds": 269,
+   "slots_in_use": 2.0,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 4",
+   "rep": 2,
+   "seconds": 8.963775541866198,
+   "rounds": 135,
+   "slots_in_use": 3.977777777777778,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "eagle3 4x7",
+   "rep": 2,
+   "seconds": 9.529194416012615,
+   "rounds": 143,
+   "slots_in_use": 3.972027972027972,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "eagle3 2x7",
+   "rep": 2,
+   "seconds": 12.885452624876052,
+   "rounds": 285,
+   "slots_in_use": 2.0,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 2",
+   "rep": 2,
+   "seconds": 11.022309875115752,
+   "rounds": 269,
+   "slots_in_use": 2.0,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 8",
+   "rep": 2,
+   "seconds": 6.299697624985129,
+   "rounds": 72,
+   "slots_in_use": 7.458333333333333,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 8x7",
+   "rep": 2,
+   "seconds": 6.740099666872993,
+   "rounds": 81,
+   "slots_in_use": 7.0246913580246915,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 12x4",
+   "rep": 2,
+   "seconds": 6.181351250037551,
+   "rounds": 71,
+   "slots_in_use": 9.887323943661972,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "slots 12",
+   "rep": 2,
+   "seconds": 5.930738999973983,
+   "rounds": 65,
+   "slots_in_use": 10.615384615384615,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 1x9",
+   "rep": 2,
+   "seconds": 18.762337666004896,
+   "rounds": 520,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "slots 1",
+   "rep": 2,
+   "seconds": 17.858666917076334,
+   "rounds": 538,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "slots 4",
+   "rep": 3,
+   "seconds": 8.110331582836807,
+   "rounds": 135,
+   "slots_in_use": 3.977777777777778,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "eagle3 4x7",
+   "rep": 3,
+   "seconds": 8.506332125049084,
+   "rounds": 143,
+   "slots_in_use": 3.972027972027972,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "eagle3 2x7",
+   "rep": 3,
+   "seconds": 11.214040582999587,
+   "rounds": 285,
+   "slots_in_use": 2.0,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 2",
+   "rep": 3,
+   "seconds": 10.920269541908056,
+   "rounds": 269,
+   "slots_in_use": 2.0,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "eagle3 1x9",
+   "rep": 3,
+   "seconds": 20.193287458037958,
+   "rounds": 520,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "slots 1",
+   "rep": 3,
+   "seconds": 17.723075750051066,
+   "rounds": 538,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "eagle3 12x4",
+   "rep": 3,
+   "seconds": 6.609672875143588,
+   "rounds": 71,
+   "slots_in_use": 9.887323943661972,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "slots 12",
+   "rep": 3,
+   "seconds": 5.87611166597344,
+   "rounds": 65,
+   "slots_in_use": 10.615384615384615,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 8x7",
+   "rep": 3,
+   "seconds": 6.703300041845068,
+   "rounds": 81,
+   "slots_in_use": 7.0246913580246915,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "slots 8",
+   "rep": 3,
+   "seconds": 6.343770874897018,
+   "rounds": 72,
+   "slots_in_use": 7.458333333333333,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 4x7",
+   "rep": 4,
+   "seconds": 8.565401999978349,
+   "rounds": 143,
+   "slots_in_use": 3.972027972027972,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "slots 4",
+   "rep": 4,
+   "seconds": 8.06482479115948,
+   "rounds": 135,
+   "slots_in_use": 3.977777777777778,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "eagle3 8x7",
+   "rep": 4,
+   "seconds": 6.697261332999915,
+   "rounds": 81,
+   "slots_in_use": 7.0246913580246915,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "slots 8",
+   "rep": 4,
+   "seconds": 6.272769249975681,
+   "rounds": 72,
+   "slots_in_use": 7.458333333333333,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 12x4",
+   "rep": 4,
+   "seconds": 6.342027916805819,
+   "rounds": 71,
+   "slots_in_use": 9.887323943661972,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "slots 12",
+   "rep": 4,
+   "seconds": 5.792380416067317,
+   "rounds": 65,
+   "slots_in_use": 10.615384615384615,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 1x9",
+   "rep": 4,
+   "seconds": 18.675161791965365,
+   "rounds": 520,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "slots 1",
+   "rep": 4,
+   "seconds": 18.14858412509784,
+   "rounds": 538,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "eagle3 2x7",
+   "rep": 4,
+   "seconds": 11.79481687489897,
+   "rounds": 285,
+   "slots_in_use": 2.0,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 2",
+   "rep": 4,
+   "seconds": 11.291859209071845,
+   "rounds": 269,
+   "slots_in_use": 2.0,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 4",
+   "rep": 5,
+   "seconds": 8.129527375102043,
+   "rounds": 135,
+   "slots_in_use": 3.977777777777778,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "eagle3 4x7",
+   "rep": 5,
+   "seconds": 8.480909666977823,
+   "rounds": 143,
+   "slots_in_use": 3.972027972027972,
+   "encoded_on_ane": 92
+  },
+  {
+   "name": "eagle3 2x7",
+   "rep": 5,
+   "seconds": 12.071584375109524,
+   "rounds": 285,
+   "slots_in_use": 2.0,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 2",
+   "rep": 5,
+   "seconds": 10.987790832994506,
+   "rounds": 269,
+   "slots_in_use": 2.0,
+   "encoded_on_ane": 94
+  },
+  {
+   "name": "slots 8",
+   "rep": 5,
+   "seconds": 6.3101839160081,
+   "rounds": 72,
+   "slots_in_use": 7.458333333333333,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 8x7",
+   "rep": 5,
+   "seconds": 6.72593883308582,
+   "rounds": 81,
+   "slots_in_use": 7.0246913580246915,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 12x4",
+   "rep": 5,
+   "seconds": 6.162538249976933,
+   "rounds": 71,
+   "slots_in_use": 9.887323943661972,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "slots 12",
+   "rep": 5,
+   "seconds": 5.860482083167881,
+   "rounds": 65,
+   "slots_in_use": 10.615384615384615,
+   "encoded_on_ane": 88
+  },
+  {
+   "name": "eagle3 1x9",
+   "rep": 5,
+   "seconds": 18.672316834097728,
+   "rounds": 520,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  },
+  {
+   "name": "slots 1",
+   "rep": 5,
+   "seconds": 17.475227124989033,
+   "rounds": 538,
+   "slots_in_use": 1.0,
+   "encoded_on_ane": 95
+  }
+ ],
+ "eagle3": "Maxkuo/Qwen3-ASR-1.7B-eagle3-postnorm"
+}

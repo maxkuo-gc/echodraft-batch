@@ -78,3 +78,27 @@ def gate(x):
     out = torch.empty(rows, width, dtype=torch.bfloat16, device=x.device)
     _gate[(triton.cdiv(rows * width, 1024),)](flat, out, flat.stride(0), rows * width, width, BLOCK=1024)
     return out.view(*x.shape[:-1], width)
+
+
+@triton.jit
+def _rotate(x_ptr, cos_ptr, sin_ptr, position_ptr, out_ptr, stride, count, heads, DIM: tl.constexpr, ROWS: tl.constexpr):
+    index = tl.program_id(0) * ROWS + tl.arange(0, ROWS)
+    inside = index < count
+    token, head = index // heads, index % heads
+    here = tl.arange(0, DIM)
+    keep = inside[:, None]
+    start = (token * stride + head * DIM)[:, None]
+    x = tl.load(x_ptr + start + here[None], mask=keep, other=0.0).to(FULL)
+    z = tl.load(x_ptr + start + ((here + DIM // 2) % DIM)[None], mask=keep, other=0.0).to(FULL)
+    angle = tl.load(position_ptr + token, mask=inside, other=0)[:, None] * DIM + here[None]
+    x = x * tl.load(cos_ptr + angle, mask=keep, other=0.0).to(FULL)
+    z = z * tl.load(sin_ptr + angle, mask=keep, other=0.0).to(FULL)
+    tl.store(out_ptr + index[:, None] * DIM + here[None], (x + z).to(HALF), mask=keep)
+
+
+def rotate(x, cos, sin, position, dim):
+    """The rotary embedding alone, for a model without normalized queries and keys. Arguments as in normalize_and_rotate."""
+    tokens, heads = x.shape[0], x.shape[1] // dim
+    out = torch.empty(tokens, heads, dim, dtype=torch.bfloat16, device=x.device)
+    _rotate[(triton.cdiv(tokens * heads, 8),)](x, cos, sin, position, out, x.stride(0), tokens * heads, heads, DIM=dim, ROWS=8)
+    return out

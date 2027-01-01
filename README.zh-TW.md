@@ -58,6 +58,29 @@ RTX 4060 Laptop GPU：
 
 Mac 版引擎後來加入兩項改動：長短片段的注意力分開計算，以及在神經網路引擎尚未完成編碼時先繼續解碼，因此 EchoDraft 的數值與前表略有出入。在 M5 上同時處理 12 段較短的台灣華語片段時，EchoDraft-Full 較 EchoDraft 慢 2% 至 6%。
 
+### EAGLE-3
+
+EAGLE-3（post-norm 版本，[0.6B](https://huggingface.co/Maxkuo/Qwen3-ASR-0.6B-eagle3-postnorm)、[1.7B](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-eagle3-postnorm)）可在同一引擎中取代 EchoDraft，供比較之用。在六個測試集上，其速度為相同大小之一般批次的 1.8 至 2.7 倍。EchoDraft 在 M5 上快 3% 至 8%，在 RTX 4060 上快 1% 至 6%；在台灣華語片段上，兩者相差 0% 至 4%。
+
+### 更大的批次
+
+下表為在 24 GB 的 NVIDIA A10 上，相對於相同大小之一般批次的加速倍數；「僅補位」不使用草稿。
+
+| 同時解碼的段數 | 1 | 8 | 16 | 32 | 64 |
+|---|---|---|---|---|---|
+| 0.6B，僅補位 | — | 1.21 倍 | 1.24 倍 | 1.26 倍 | 1.27 倍 |
+| 0.6B，EAGLE-3 | 2.16 倍 | 2.18 倍 | 1.90 倍 | 1.71 倍 | 1.58 倍 |
+| 0.6B，EchoDraft | 2.21 倍 | 2.19 倍 | 1.92 倍 | **1.72 倍** | **1.60 倍** |
+| 0.6B，EchoDraft-Full | **3.58 倍** | **2.50 倍** | **1.99 倍** | 1.68 倍 | 1.56 倍 |
+| 1.7B，僅補位 | — | 1.24 倍 | 1.26 倍 | 1.28 倍 | 1.28 倍 |
+| 1.7B，EAGLE-3 | 2.35 倍 | 2.21 倍 | 1.94 倍 | 1.71 倍 | 1.51 倍 |
+| 1.7B，EchoDraft | 2.47 倍 | 2.31 倍 | 1.98 倍 | **1.74 倍** | 1.53 倍 |
+| 1.7B，EchoDraft-Full | **4.33 倍** | **2.82 倍** | **2.15 倍** | 1.73 倍 | **1.54 倍** |
+
+段數增加後，草稿無法縮短的音訊編碼與提示讀取占去大部分時間，三種草稿的速度也逐漸接近。在 A100 上，1.7B 同時處理 64 段時為 1.54 倍，128 段時為 1.37 倍；該量測排除了一段使 Qwen 無法停止的錄音，若保留則為 1.29 倍與 1.12 倍。
+
+### 文字與數據
+
 由於一次驗證多個 token 時捨入結果不同，輸出文字可能與一般批次略有差異。量測方式詳見[報告](https://huggingface.co/spaces/Maxkuo/echodraft-batch?lang=zh)，每次執行的紀錄收錄於 `report/data`。
 
 ## 試用
@@ -101,7 +124,7 @@ uv venv --python 3.12 && uv pip install --torch-backend=auto torch==2.9.1 qwen-a
 
 於 `nvidia/` 執行時改用 `--model Qwen/Qwen3-ASR-1.7B`，並先安裝兩個套件：`uv pip install numba threadpoolctl`。
 
-兩個資料夾中的 `bench.py` 可用於在自備的音訊上重複上述量測，`bench_full.py` 則用於 EchoDraft-Full 的量測。
+兩個資料夾中的 `bench.py` 可用於在自備的音訊上重複上述量測，`bench_full.py` 則用於 EchoDraft-Full 的量測。若要與 EAGLE-3 比較，可於 `bench.py` 以 `--eagle3` 指定其資料夾，並指定要測的位置數與預測數量：NVIDIA 版為 `--eagle3-slots 1x7 16x5`，Mac 版為 `--eagle3-guesses 1x7 12x4`。`nvidia/bench_large.py` 用於同時處理大量片段時的量測，涵蓋所有做法；須安裝 numba 與 threadpoolctl，64 個位置需要 24 GB 的 GPU。
 
 ## 運作方式
 
@@ -113,16 +136,17 @@ uv venv --python 3.12 && uv pip install --torch-backend=auto torch==2.9.1 qwen-a
 | 資料夾 | 內容 |
 |---|---|
 | `mac/` | MLX 與 Core ML：`echodraft_batch/`、`ane/`、`transcribe.py`、`bench.py`、`bench_full.py` |
-| `nvidia/` | PyTorch 與 Triton：`echodraft_batch/`、`transcribe.py`、`bench.py`、`bench_full.py` |
+| `nvidia/` | PyTorch 與 Triton：`echodraft_batch/`、`transcribe.py`、`bench.py`、`bench_full.py`、`bench_large.py` |
 | `calibration/` | 各模型大小的 EchoDraft-Full 在不同機率下的實際正確率 |
 | `vocab/` | 草稿選字所用的 32,768 個 token，兩種模型大小各一份 |
-| `report/` | 每次量測的結果、M5 結果的統計程式，以及繪圖程式 |
+| `report/` | 每次量測的結果、M5 結果的統計程式、EAGLE-3 與大批次的統計程式（`tables.py`），以及繪圖程式 |
 
 ## 限制
 
 - 僅支援貪婪解碼，每段至多 30 秒。
+- 若 Qwen 在某段錄音上無法停止，NVIDIA 版會解碼至 256 個 token 為止。此情形若發生在佇列末尾，整個批次須等待該段，草稿亦無助益。
 - 測試時所有錄音均已備妥。若請求陸續到達，位置未必全滿，加速效果將較低。
-- 位置數與預測數量依 M5 與 RTX 4060 Laptop GPU 選定，其他硬體應重新量測：NVIDIA 版可用 `nvidia/bench.py --slots` 比較各組設定，Mac 版的上限為 `mac/bench.py` 中的 `ROWS`。
+- 位置數與預測數量依 M5 與 RTX 4060 Laptop GPU 選定，其他硬體應重新量測：NVIDIA 版可用 `nvidia/bench.py --slots` 比較各組設定，或以 `nvidia/bench_large.py` 搜尋預測數量；Mac 版的上限為 `mac/bench.py` 中的 `ROWS`。
 - 本專案不是 vLLM 或 transformers 的外掛。
 
 ## 授權

@@ -21,6 +21,7 @@ def child(a, setting):
     import soundfile as sf
     import torch
 
+    from echodraft_batch.eagle3 import Eagle3
     from echodraft_batch.engine import Engine
     from echodraft_batch.models import EchoDraft, Target
 
@@ -32,8 +33,11 @@ def child(a, setting):
     kind, size = setting.split()
     slots, guesses = map(int, (size if "x" in size else f"{size}x0").split("x"))
     target = Target(a.model)
-    engine = Engine(target, EchoDraft(a.draft, target, a.vocab) if guesses else None, slots, guesses)
-    refill = kind == "slots"
+    draft = None
+    if guesses:
+        draft = Eagle3(a.eagle3, target, a.vocab) if kind == "eagle3" else EchoDraft(a.draft, target, a.vocab)
+    engine = Engine(target, draft, slots, guesses)
+    refill = kind != "static"
     engine.transcribe(audios, refill)  # warm up with the lengths and groups of the timed runs
     runs = []
     for _ in range(a.reps):
@@ -50,9 +54,11 @@ def main():
     p.add_argument("segments")
     p.add_argument("--model", required=True)
     p.add_argument("--draft", required=True)
+    p.add_argument("--eagle3", help="folder of an EAGLE-3 head for the same model, to compare with")
     p.add_argument("--vocab")
-    p.add_argument("--static", type=int, nargs="+", default=[1, 8, 16, 24])
-    p.add_argument("--slots", nargs="+", default=["1x7", "16x0", "16x5"])
+    p.add_argument("--static", type=int, nargs="*", default=[1, 8, 16, 24])
+    p.add_argument("--slots", nargs="*", default=["1x7", "16x0", "16x5"])
+    p.add_argument("--eagle3-slots", nargs="*", default=[], help="like --slots, with EAGLE-3")
     p.add_argument("--reps", type=int, default=2, help="timed runs per process; every setting gets two processes")
     p.add_argument("--corpora", nargs="+")
     p.add_argument("--skip", type=int, default=0, help="leave out the first N segments of every corpus")
@@ -60,6 +66,7 @@ def main():
     p.add_argument("--out", required=False)
     p.add_argument("--child", help=argparse.SUPPRESS)
     a = p.parse_args()
+    assert bool(a.eagle3) == bool(a.eagle3_slots), "--eagle3 and --eagle3-slots go together, for example 1x7 16x5"
     if a.child:
         return child(a, a.child)
 
@@ -72,7 +79,10 @@ def main():
     random.Random(0).shuffle(chosen)
     paths = json.dumps([str(root / r["path"]) for r in chosen])
 
-    settings = [f"static {b}" for b in a.static] + [f"slots {s}" for s in a.slots]
+    settings = [f"static {b}" for b in a.static]
+    for s in a.slots:  # the two drafts with the same number of slots run next to each other
+        settings += [f"slots {s}", *(f"eagle3 {e}" for e in a.eagle3_slots if e.split("x")[0] == s.split("x")[0])]
+    settings += [f"eagle3 {e}" for e in a.eagle3_slots if f"eagle3 {e}" not in settings]
     seconds, results, failed = {s: [] for s in settings}, {}, set()
     for setting in settings + settings[::-1]:
         done = subprocess.run([sys.executable, *sys.argv, "--child", setting], input=paths, text=True, capture_output=True)

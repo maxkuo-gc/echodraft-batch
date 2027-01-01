@@ -6,6 +6,7 @@ import mlx.core as mx
 import numpy as np
 from mlx_qwen3_asr.generate import _detect_repetition, resolve_max_new_tokens
 
+from .eagle3 import Eagle3, Eagle3Slots
 from .front import PromptReader, encode
 from .models import DTYPE, pools_of
 
@@ -133,7 +134,7 @@ class Reader:
         if not self.waiting and self.todo:
             ids, features = self.take()
             segments, first = self.prompts.read(features, self.keep)
-            mx.eval(first, [(s["keys"], s["values"], s["kept"], s["last"]) for s in segments])
+            mx.eval(first, [[v for v in s.values() if not isinstance(v, int)] for s in segments])
             self.waiting = [(i, s, token) for i, s, token in zip(ids, segments, first.tolist())]
         return self.waiting.pop(0) if self.waiting else None
 
@@ -145,7 +146,7 @@ class Reader:
 class Engine:
     def __init__(self, target, draft=None, ane=None):
         self.t, self.draft, self.ane = target, draft, ane
-        self.prompts, self.pooled = PromptReader(target), True
+        self.prompts, self.pooled, self.eagle3 = PromptReader(target), True, isinstance(draft, Eagle3)
 
     def transcribe(self, audios, slots=12, guesses=4, group=8):
         """audios: a list of 16 kHz mono float32 arrays, up to 30 seconds each. guesses=0 decodes without the draft.
@@ -158,7 +159,9 @@ class Engine:
         begin = time.perf_counter()
         count = min(slots, len(audios))
         cache = Slots(t, count)
-        ahead = DraftSlots(draft, count, t.embed.weight.shape[1] * 32 // t.embed.bits) if draft else None
+        width, eagle3 = t.embed.weight.shape[1] * 32 // t.embed.bits, self.eagle3 and draft is not None
+        self.prompts.draft = draft if eagle3 else None
+        ahead = (Eagle3Slots(draft, count, width, cache.size) if eagle3 else DraftSlots(draft, count, width)) if draft else None
         reader = Reader(t, self.prompts, audios, min(group, slots), draft.keep if draft else (), self.ane)
         owner = [None] * count
         position, token = np.zeros(count, dtype=np.int32), np.zeros(count, dtype=np.int32)
@@ -210,6 +213,7 @@ class Engine:
                                draft.keep if draft else (), by_matmul=n > 1, pools=pools)
             chosen = t.choose(last)
             mx.eval(chosen, ids)
+            picked, before = chosen, position.copy()
             chosen, sent = chosen.tolist(), ids.tolist()
             rounds, busy = rounds + 1, busy + len(rows)
             accepted = []
@@ -226,7 +230,9 @@ class Engine:
                 token[s] = chosen[s][a]
                 if self.extend(written[owner[s]], chosen[s][: a + 1], limits[owner[s]]):
                     free.append(s)
-            if ahead:
+            if eagle3:
+                ahead.read(picked, mx.array(accepted), kept, mx.array(before))
+            elif ahead:
                 ahead.states = ahead.pick(last, kept, mx.arange(b), mx.array(accepted))
         reader.close()
         return written, dict(seconds=time.perf_counter() - begin, rounds=rounds, slots_in_use=busy / max(rounds, 1),

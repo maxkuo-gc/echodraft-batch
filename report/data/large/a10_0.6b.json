@@ -1,0 +1,2354 @@
+{
+ "model": "Qwen/Qwen3-ASR-0.6B",
+ "device": "NVIDIA A10",
+ "torch": "2.9.1+cu128",
+ "left_out": [],
+ "seconds_of_audio": 2183.2121875,
+ "prompts_only": [
+  1.5369768290000003,
+  1.5384159400000001,
+  1.5419662900000013,
+  1.5393727179999992,
+  1.5423274509999985
+ ],
+ "ids": [
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001257"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000071"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-3570-5695-0009"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0906W0395"
+  ],
+  [
+   "ami-en",
+   "ami-en-001656"
+  ],
+  [
+   "ami-en",
+   "ami-en-001426"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000033"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000342"
+  ],
+  [
+   "ami-en",
+   "ami-en-001335"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000976"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0767W0344"
+  ],
+  [
+   "ami-en",
+   "ami-en-001607"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3764-168671-0032"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0914W0396"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3764-168671-0042"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8555-284449-0001"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0904W0275"
+  ],
+  [
+   "ami-en",
+   "ami-en-001867"
+  ],
+  [
+   "ls-test-other",
+   "test-other-4294-35475-0023"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000454"
+  ],
+  [
+   "ls-test-other",
+   "test-other-1688-142285-0018"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-6930-75918-0017"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000689"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000206"
+  ],
+  [
+   "ami-en",
+   "ami-en-002142"
+  ],
+  [
+   "ls-test-other",
+   "test-other-1688-142285-0056"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000943"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000109"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000518"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0765W0164"
+  ],
+  [
+   "ami-en",
+   "ami-en-002072"
+  ],
+  [
+   "ami-en",
+   "ami-en-002189"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000132"
+  ],
+  [
+   "ami-en",
+   "ami-en-001753"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0906W0464"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-61-70968-0018"
+  ],
+  [
+   "ami-en",
+   "ami-en-002010"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1580-141083-0046"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8463-294828-0027"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000017"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1089-134686-0037"
+  ],
+  [
+   "ami-en",
+   "ami-en-001498"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000709"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0903W0174"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000628"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-61-70968-0032"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8280-266249-0012"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0768W0245"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0902W0151"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3997-182399-0015"
+  ],
+  [
+   "ami-en",
+   "ami-en-001969"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000146"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8463-294825-0008"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7176-88083-0020"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000590"
+  ],
+  [
+   "ami-en",
+   "ami-en-001628"
+  ],
+  [
+   "ami-en",
+   "ami-en-001479"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2414-128292-0001"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000325"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0916W0221"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3528-168656-0009"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000705"
+  ],
+  [
+   "ami-en",
+   "ami-en-001942"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0765W0137"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0915W0295"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000138"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8463-294825-0011"
+  ],
+  [
+   "ami-en",
+   "ami-en-002224"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000529"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0902W0417"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0916W0138"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8131-117016-0028"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8188-269290-0053"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8188-269288-0047"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2830-3979-0001"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0906W0424"
+  ],
+  [
+   "ami-en",
+   "ami-en-001333"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-6829-68769-0024"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8463-287645-0009"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3528-168669-0112"
+  ],
+  [
+   "ls-test-other",
+   "test-other-4350-10919-0025"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-3570-5694-0008"
+  ],
+  [
+   "ami-en",
+   "ami-en-001989"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000001"
+  ],
+  [
+   "ami-en",
+   "ami-en-001802"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0913W0322"
+  ],
+  [
+   "ami-en",
+   "ami-en-001768"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0901W0294"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0766W0330"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000068"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0913W0277"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000152"
+  ],
+  [
+   "ami-en",
+   "ami-en-001496"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000963"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7176-92135-0041"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000622"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2609-157645-0009"
+  ],
+  [
+   "ami-en",
+   "ami-en-001443"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000732"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8188-274364-0008"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0903W0145"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1580-141084-0045"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0913W0155"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3005-163389-0016"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0767W0469"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001144"
+  ],
+  [
+   "ls-test-other",
+   "test-other-6432-63722-0026"
+  ],
+  [
+   "ami-en",
+   "ami-en-001952"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000087"
+  ],
+  [
+   "ami-en",
+   "ami-en-002090"
+  ],
+  [
+   "ami-en",
+   "ami-en-002136"
+  ],
+  [
+   "ls-test-other",
+   "test-other-4294-35475-0011"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0767W0356"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-4446-2273-0026"
+  ],
+  [
+   "ami-en",
+   "ami-en-002149"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-237-134500-0000"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3331-159609-0008"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8188-269290-0047"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3005-163399-0019"
+  ],
+  [
+   "ami-en",
+   "ami-en-001852"
+  ],
+  [
+   "ami-en",
+   "ami-en-001940"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001130"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2609-169640-0016"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2830-3980-0074"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2094-142345-0030"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8461-281231-0024"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8131-117017-0009"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3331-159605-0034"
+  ],
+  [
+   "ami-en",
+   "ami-en-001350"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0765W0366"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-5683-32879-0020"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2094-142345-0036"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000086"
+  ],
+  [
+   "ls-test-other",
+   "test-other-1688-142285-0060"
+  ],
+  [
+   "ami-en",
+   "ami-en-001891"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-6829-68769-0032"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0767W0493"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-6829-68771-0006"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000318"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000902"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000114"
+  ],
+  [
+   "ls-test-other",
+   "test-other-7902-96595-0018"
+  ],
+  [
+   "ami-en",
+   "ami-en-001980"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000193"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-3570-5694-0015"
+  ],
+  [
+   "ami-en",
+   "ami-en-001718"
+  ],
+  [
+   "ami-en",
+   "ami-en-001675"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0764W0284"
+  ],
+  [
+   "ami-en",
+   "ami-en-001868"
+  ],
+  [
+   "ls-test-other",
+   "test-other-7902-96592-0029"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000159"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001073"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0901W0268"
+  ],
+  [
+   "ami-en",
+   "ami-en-001832"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000153"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000174"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0914W0451"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8224-274381-0015"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000868"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000748"
+  ],
+  [
+   "ls-test-other",
+   "test-other-1688-142285-0066"
+  ],
+  [
+   "ami-en",
+   "ami-en-001403"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001238"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-260-123286-0020"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000007"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000772"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7176-88083-0009"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000076"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7176-92135-0004"
+  ],
+  [
+   "ls-test-other",
+   "test-other-6432-63722-0029"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0908W0152"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3528-168669-0013"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-5683-32866-0008"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000309"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000178"
+  ],
+  [
+   "ami-en",
+   "ami-en-001610"
+  ],
+  [
+   "ami-en",
+   "ami-en-001725"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8455-210777-0021"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1221-135766-0009"
+  ],
+  [
+   "ami-en",
+   "ami-en-001834"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000794"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0765W0170"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000151"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0914W0419"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000116"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0905W0231"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000173"
+  ],
+  [
+   "ls-test-other",
+   "test-other-533-1066-0020"
+  ],
+  [
+   "ami-en",
+   "ami-en-001812"
+  ],
+  [
+   "ls-test-other",
+   "test-other-7902-96591-0002"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8461-281231-0012"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000067"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000680"
+  ],
+  [
+   "ami-en",
+   "ami-en-001458"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7127-75946-0002"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0914W0267"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000847"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1221-135766-0004"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0770W0172"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001132"
+  ],
+  [
+   "ami-en",
+   "ami-en-001556"
+  ],
+  [
+   "ls-test-other",
+   "test-other-6070-86745-0010"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001113"
+  ],
+  [
+   "ami-en",
+   "ami-en-001624"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0913W0198"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3997-180294-0030"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-672-122797-0064"
+  ],
+  [
+   "ami-en",
+   "ami-en-001676"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001225"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0902W0375"
+  ],
+  [
+   "ls-test-other",
+   "test-other-7018-75789-0030"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000374"
+  ],
+  [
+   "ls-test-other",
+   "test-other-4198-12259-0038"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000752"
+  ],
+  [
+   "ami-en",
+   "ami-en-001545"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000240"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000140"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000525"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000089"
+  ],
+  [
+   "ami-en",
+   "ami-en-002153"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-672-122797-0040"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000974"
+  ],
+  [
+   "ls-test-other",
+   "test-other-533-1066-0005"
+  ],
+  [
+   "ami-en",
+   "ami-en-001349"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001170"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0765W0279"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000056"
+  ],
+  [
+   "ami-en",
+   "ami-en-002028"
+  ],
+  [
+   "ami-en",
+   "ami-en-002209"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1089-134686-0012"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000298"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8555-284449-0016"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000873"
+  ],
+  [
+   "ls-test-other",
+   "test-other-6070-86745-0005"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7176-88083-0011"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000203"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2414-159411-0007"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000561"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0768W0448"
+  ],
+  [
+   "ami-en",
+   "ami-en-001923"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000955"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000117"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000196"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0914W0418"
+  ],
+  [
+   "ami-en",
+   "ami-en-001377"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000181"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1580-141084-0044"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0764W0388"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000113"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000909"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000160"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0765W0327"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001267"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000694"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000953"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2094-142345-0039"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7729-102255-0003"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0768W0341"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-260-123440-0005"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3528-168669-0111"
+  ],
+  [
+   "ami-en",
+   "ami-en-001389"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7176-88083-0008"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0768W0372"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0907W0476"
+  ],
+  [
+   "ami-en",
+   "ami-en-002100"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0903W0171"
+  ],
+  [
+   "ami-en",
+   "ami-en-001887"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000329"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001193"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1089-134686-0010"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1995-1836-0010"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0903W0367"
+  ],
+  [
+   "ls-test-other",
+   "test-other-5484-24318-0028"
+  ],
+  [
+   "ls-test-other",
+   "test-other-533-131556-0000"
+  ],
+  [
+   "ami-en",
+   "ami-en-001347"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0901W0121"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2300-131720-0020"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000032"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000048"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000036"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0765W0281"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8463-294828-0028"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0913W0248"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000190"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-3729-6852-0010"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000162"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001045"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-61-70970-0033"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1221-135767-0015"
+  ],
+  [
+   "ami-en",
+   "ami-en-001530"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000774"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0765W0288"
+  ],
+  [
+   "ls-test-other",
+   "test-other-533-131564-0019"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1089-134691-0014"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2033-164914-0014"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1221-135767-0013"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000991"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001192"
+  ],
+  [
+   "ami-en",
+   "ami-en-002067"
+  ],
+  [
+   "ami-en",
+   "ami-en-001824"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000771"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0907W0479"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000387"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-4970-29095-0022"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8555-284449-0004"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-5683-32866-0014"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000353"
+  ],
+  [
+   "ami-en",
+   "ami-en-001362"
+  ],
+  [
+   "ls-test-other",
+   "test-other-1688-142285-0025"
+  ],
+  [
+   "ls-test-other",
+   "test-other-4350-9170-0015"
+  ],
+  [
+   "ami-en",
+   "ami-en-002168"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000835"
+  ],
+  [
+   "ami-en",
+   "ami-en-001991"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-4992-23283-0019"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0902W0126"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0764W0266"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000499"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-3575-170457-0001"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1320-122617-0022"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3764-168670-0018"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0769W0210"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000021"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000012"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-5639-40744-0038"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3528-168669-0081"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-672-122797-0051"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000657"
+  ],
+  [
+   "ami-en",
+   "ami-en-002092"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000042"
+  ],
+  [
+   "ami-en",
+   "ami-en-001798"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000608"
+  ],
+  [
+   "ls-test-other",
+   "test-other-6938-70848-0000"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-5639-40744-0022"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7127-75946-0010"
+  ],
+  [
+   "ami-en",
+   "ami-en-002172"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1320-122612-0011"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1995-1837-0024"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1995-1837-0011"
+  ],
+  [
+   "ls-test-other",
+   "test-other-1688-142285-0074"
+  ],
+  [
+   "ami-en",
+   "ami-en-001405"
+  ],
+  [
+   "ami-en",
+   "ami-en-001941"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0914W0134"
+  ],
+  [
+   "ls-test-other",
+   "test-other-533-131564-0016"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8131-117016-0008"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000150"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000040"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001173"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000137"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000075"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000661"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000121"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000957"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000605"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0770W0182"
+  ],
+  [
+   "ami-en",
+   "ami-en-001987"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0767W0189"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8131-117029-0021"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0912W0226"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8455-210777-0064"
+  ],
+  [
+   "ls-test-other",
+   "test-other-1998-15444-0002"
+  ]
+ ],
+ "tune": {
+  "echodraft 32": {
+   "2": 1.9892346070000002,
+   "3": 1.9211395730000014,
+   "4": 2.041923750999999,
+   "5": 1.9469119469999967
+  },
+  "eagle3 32": {
+   "2": 2.0016535040000036,
+   "3": 1.9542288479999925,
+   "4": 2.0652494849999954,
+   "5": 1.9807209479999983
+  },
+  "echodraft 16": {
+   "3": 2.180316521000009,
+   "4": 2.178818118999999,
+   "5": 2.1478540760000016,
+   "6": 2.160450816000008
+  },
+  "eagle3 16": {
+   "3": 2.2040405409999977,
+   "4": 2.200092228000017,
+   "5": 2.1749210370000185,
+   "6": 2.1901740090000033
+  },
+  "echodraft 64": {
+   "2": 1.9960183370000095,
+   "3": 1.993986709000012,
+   "4": 2.0781591839999862
+  },
+  "eagle3 64": {
+   "2": 2.021197729999983,
+   "3": 2.0367980469999907,
+   "1": 2.093671397999998
+  },
+  "echodraft 8": {
+   "4": 2.68286033199999,
+   "5": 2.624175483999977,
+   "6": 2.6383266450000065
+  },
+  "eagle3 8": {
+   "4": 2.7066808599999774,
+   "5": 2.6561251389999825,
+   "6": 2.666131754999981
+  },
+  "echodraft 1": {
+   "5": 11.91937701400002,
+   "7": 11.872960457999966,
+   "8": 12.042284239999958
+  },
+  "eagle3 1": {
+   "5": 12.05993147700002,
+   "7": 12.178905057999998,
+   "4": 12.41649630500001
+  }
+ },
+ "runs": [
+  {
+   "turn": 0,
+   "method": "ordinary",
+   "slots": 64,
+   "guesses": null,
+   "seconds": 4.006057972999997,
+   "rounds": 221,
+   "differ": 25,
+   "peak_gib": 8.22
+  },
+  {
+   "turn": 0,
+   "method": "ordinary",
+   "slots": 64,
+   "guesses": null,
+   "seconds": 4.006307412000012,
+   "rounds": 221,
+   "differ": 25,
+   "peak_gib": 8.22
+  },
+  {
+   "turn": 0,
+   "method": "slots",
+   "slots": 64,
+   "guesses": null,
+   "seconds": 3.1516039150000097,
+   "rounds": 125,
+   "differ": 25,
+   "peak_gib": 7.98
+  },
+  {
+   "turn": 0,
+   "method": "slots",
+   "slots": 64,
+   "guesses": null,
+   "seconds": 3.1523198030000117,
+   "rounds": 125,
+   "differ": 25,
+   "peak_gib": 7.98
+  },
+  {
+   "turn": 0,
+   "method": "eagle3",
+   "slots": 64,
+   "guesses": 2,
+   "seconds": 2.546847408000019,
+   "rounds": 53,
+   "differ": 27,
+   "peak_gib": 8.35
+  },
+  {
+   "turn": 0,
+   "method": "eagle3",
+   "slots": 64,
+   "guesses": 2,
+   "seconds": 2.538905260999968,
+   "rounds": 53,
+   "differ": 27,
+   "peak_gib": 8.35
+  },
+  {
+   "turn": 0,
+   "method": "echodraft",
+   "slots": 64,
+   "guesses": 3,
+   "seconds": 2.499501350999992,
+   "rounds": 45,
+   "differ": 29,
+   "peak_gib": 8.28
+  },
+  {
+   "turn": 0,
+   "method": "echodraft",
+   "slots": 64,
+   "guesses": 3,
+   "seconds": 2.4960101359999953,
+   "rounds": 45,
+   "differ": 29,
+   "peak_gib": 8.28
+  },
+  {
+   "turn": 0,
+   "method": "full",
+   "slots": 64,
+   "guesses": null,
+   "seconds": 2.5710024879999764,
+   "rounds": 32,
+   "differ": 27,
+   "peak_gib": 8.45
+  },
+  {
+   "turn": 0,
+   "method": "full",
+   "slots": 64,
+   "guesses": null,
+   "seconds": 2.5718852140000195,
+   "rounds": 32,
+   "differ": 27,
+   "peak_gib": 8.45
+  },
+  {
+   "turn": 0,
+   "method": "ordinary",
+   "slots": 8,
+   "guesses": null,
+   "seconds": 7.572863331000008,
+   "rounds": 1241,
+   "differ": 21,
+   "peak_gib": 3.52
+  },
+  {
+   "turn": 0,
+   "method": "ordinary",
+   "slots": 8,
+   "guesses": null,
+   "seconds": 7.571103075999986,
+   "rounds": 1241,
+   "differ": 21,
+   "peak_gib": 3.52
+  },
+  {
+   "turn": 0,
+   "method": "slots",
+   "slots": 8,
+   "guesses": null,
+   "seconds": 6.242483058000005,
+   "rounds": 958,
+   "differ": 21,
+   "peak_gib": 3.52
+  },
+  {
+   "turn": 0,
+   "method": "slots",
+   "slots": 8,
+   "guesses": null,
+   "seconds": 6.24764778399998,
+   "rounds": 958,
+   "differ": 21,
+   "peak_gib": 3.52
+  },
+  {
+   "turn": 0,
+   "method": "eagle3",
+   "slots": 8,
+   "guesses": 5,
+   "seconds": 3.478401319999989,
+   "rounds": 247,
+   "differ": 25,
+   "peak_gib": 3.66
+  },
+  {
+   "turn": 0,
+   "method": "eagle3",
+   "slots": 8,
+   "guesses": 5,
+   "seconds": 3.479877862999956,
+   "rounds": 247,
+   "differ": 25,
+   "peak_gib": 3.66
+  },
+  {
+   "turn": 0,
+   "method": "echodraft",
+   "slots": 8,
+   "guesses": 5,
+   "seconds": 3.4516257829999972,
+   "rounds": 249,
+   "differ": 25,
+   "peak_gib": 3.63
+  },
+  {
+   "turn": 0,
+   "method": "echodraft",
+   "slots": 8,
+   "guesses": 5,
+   "seconds": 3.455153755000026,
+   "rounds": 249,
+   "differ": 25,
+   "peak_gib": 3.63
+  },
+  {
+   "turn": 0,
+   "method": "full",
+   "slots": 8,
+   "guesses": null,
+   "seconds": 3.028063860999964,
+   "rounds": 159,
+   "differ": 25,
+   "peak_gib": 3.6
+  },
+  {
+   "turn": 0,
+   "method": "full",
+   "slots": 8,
+   "guesses": null,
+   "seconds": 3.020416424000018,
+   "rounds": 159,
+   "differ": 25,
+   "peak_gib": 3.6
+  },
+  {
+   "turn": 1,
+   "method": "full",
+   "slots": 8,
+   "guesses": null,
+   "seconds": 3.0310676150000404,
+   "rounds": 159,
+   "differ": 24,
+   "peak_gib": 3.6
+  },
+  {
+   "turn": 1,
+   "method": "full",
+   "slots": 8,
+   "guesses": null,
+   "seconds": 3.0237349540000196,
+   "rounds": 159,
+   "differ": 24,
+   "peak_gib": 3.6
+  },
+  {
+   "turn": 1,
+   "method": "echodraft",
+   "slots": 8,
+   "guesses": 5,
+   "seconds": 3.4488957539999774,
+   "rounds": 249,
+   "differ": 25,
+   "peak_gib": 3.63
+  },
+  {
+   "turn": 1,
+   "method": "echodraft",
+   "slots": 8,
+   "guesses": 5,
+   "seconds": 3.4561140550000005,
+   "rounds": 249,
+   "differ": 25,
+   "peak_gib": 3.63
+  },
+  {
+   "turn": 1,
+   "method": "eagle3",
+   "slots": 8,
+   "guesses": 5,
+   "seconds": 3.479861176999975,
+   "rounds": 247,
+   "differ": 25,
+   "peak_gib": 3.66
+  },
+  {
+   "turn": 1,
+   "method": "eagle3",
+   "slots": 8,
+   "guesses": 5,
+   "seconds": 3.4773235760000034,
+   "rounds": 247,
+   "differ": 25,
+   "peak_gib": 3.66
+  },
+  {
+   "turn": 1,
+   "method": "slots",
+   "slots": 8,
+   "guesses": null,
+   "seconds": 6.2397793920000595,
+   "rounds": 958,
+   "differ": 21,
+   "peak_gib": 3.52
+  },
+  {
+   "turn": 1,
+   "method": "slots",
+   "slots": 8,
+   "guesses": null,
+   "seconds": 6.244948413999964,
+   "rounds": 958,
+   "differ": 21,
+   "peak_gib": 3.52
+  },
+  {
+   "turn": 1,
+   "method": "ordinary",
+   "slots": 8,
+   "guesses": null,
+   "seconds": 7.581275182000013,
+   "rounds": 1241,
+   "differ": 21,
+   "peak_gib": 3.52
+  },
+  {
+   "turn": 1,
+   "method": "ordinary",
+   "slots": 8,
+   "guesses": null,
+   "seconds": 7.57098148700004,
+   "rounds": 1241,
+   "differ": 21,
+   "peak_gib": 3.52
+  },
+  {
+   "turn": 1,
+   "method": "full",
+   "slots": 64,
+   "guesses": null,
+   "seconds": 2.5745674789999384,
+   "rounds": 32,
+   "differ": 27,
+   "peak_gib": 8.45
+  },
+  {
+   "turn": 1,
+   "method": "full",
+   "slots": 64,
+   "guesses": null,
+   "seconds": 2.568704026999967,
+   "rounds": 32,
+   "differ": 27,
+   "peak_gib": 8.45
+  },
+  {
+   "turn": 1,
+   "method": "echodraft",
+   "slots": 64,
+   "guesses": 3,
+   "seconds": 2.5007662459998983,
+   "rounds": 45,
+   "differ": 29,
+   "peak_gib": 8.28
+  },
+  {
+   "turn": 1,
+   "method": "echodraft",
+   "slots": 64,
+   "guesses": 3,
+   "seconds": 2.495667097000023,
+   "rounds": 45,
+   "differ": 29,
+   "peak_gib": 8.28
+  },
+  {
+   "turn": 1,
+   "method": "eagle3",
+   "slots": 64,
+   "guesses": 2,
+   "seconds": 2.5401622260000067,
+   "rounds": 53,
+   "differ": 27,
+   "peak_gib": 8.35
+  },
+  {
+   "turn": 1,
+   "method": "eagle3",
+   "slots": 64,
+   "guesses": 2,
+   "seconds": 2.538264599999934,
+   "rounds": 53,
+   "differ": 27,
+   "peak_gib": 8.35
+  },
+  {
+   "turn": 1,
+   "method": "slots",
+   "slots": 64,
+   "guesses": null,
+   "seconds": 3.159048353000003,
+   "rounds": 125,
+   "differ": 25,
+   "peak_gib": 7.98
+  },
+  {
+   "turn": 1,
+   "method": "slots",
+   "slots": 64,
+   "guesses": null,
+   "seconds": 3.1623596470000166,
+   "rounds": 125,
+   "differ": 25,
+   "peak_gib": 7.98
+  },
+  {
+   "turn": 1,
+   "method": "ordinary",
+   "slots": 64,
+   "guesses": null,
+   "seconds": 4.006870853999999,
+   "rounds": 221,
+   "differ": 25,
+   "peak_gib": 8.22
+  },
+  {
+   "turn": 1,
+   "method": "ordinary",
+   "slots": 64,
+   "guesses": null,
+   "seconds": 4.014689707999992,
+   "rounds": 221,
+   "differ": 25,
+   "peak_gib": 8.22
+  },
+  {
+   "turn": 0,
+   "method": "ordinary",
+   "slots": 1,
+   "guesses": null,
+   "seconds": 34.52073600900002,
+   "rounds": 7623,
+   "differ": 0,
+   "peak_gib": 2.38
+  },
+  {
+   "turn": 0,
+   "method": "eagle3",
+   "slots": 1,
+   "guesses": 5,
+   "seconds": 15.981591999000045,
+   "rounds": 1962,
+   "differ": 19,
+   "peak_gib": 2.41
+  },
+  {
+   "turn": 0,
+   "method": "echodraft",
+   "slots": 1,
+   "guesses": 7,
+   "seconds": 15.652727590999973,
+   "rounds": 1724,
+   "differ": 19,
+   "peak_gib": 2.41
+  },
+  {
+   "turn": 0,
+   "method": "full",
+   "slots": 1,
+   "guesses": null,
+   "seconds": 9.631887317000007,
+   "rounds": 1057,
+   "differ": 20,
+   "peak_gib": 2.41
+  },
+  {
+   "turn": 0,
+   "method": "ordinary",
+   "slots": 32,
+   "guesses": null,
+   "seconds": 4.269466320999982,
+   "rounds": 378,
+   "differ": 23,
+   "peak_gib": 5.51
+  },
+  {
+   "turn": 0,
+   "method": "ordinary",
+   "slots": 32,
+   "guesses": null,
+   "seconds": 4.2585073129999955,
+   "rounds": 378,
+   "differ": 23,
+   "peak_gib": 5.51
+  },
+  {
+   "turn": 0,
+   "method": "slots",
+   "slots": 32,
+   "guesses": null,
+   "seconds": 3.4019401179999704,
+   "rounds": 244,
+   "differ": 23,
+   "peak_gib": 5.47
+  },
+  {
+   "turn": 0,
+   "method": "slots",
+   "slots": 32,
+   "guesses": null,
+   "seconds": 3.392458139999974,
+   "rounds": 244,
+   "differ": 23,
+   "peak_gib": 5.47
+  },
+  {
+   "turn": 0,
+   "method": "eagle3",
+   "slots": 32,
+   "guesses": 3,
+   "seconds": 2.489815474000011,
+   "rounds": 82,
+   "differ": 25,
+   "peak_gib": 5.72
+  },
+  {
+   "turn": 0,
+   "method": "eagle3",
+   "slots": 32,
+   "guesses": 3,
+   "seconds": 2.4966696060000118,
+   "rounds": 82,
+   "differ": 25,
+   "peak_gib": 5.72
+  },
+  {
+   "turn": 0,
+   "method": "echodraft",
+   "slots": 32,
+   "guesses": 3,
+   "seconds": 2.486206187999983,
+   "rounds": 82,
+   "differ": 25,
+   "peak_gib": 5.66
+  },
+  {
+   "turn": 0,
+   "method": "echodraft",
+   "slots": 32,
+   "guesses": 3,
+   "seconds": 2.4840639419999775,
+   "rounds": 82,
+   "differ": 25,
+   "peak_gib": 5.66
+  },
+  {
+   "turn": 0,
+   "method": "full",
+   "slots": 32,
+   "guesses": null,
+   "seconds": 2.535756775999971,
+   "rounds": 53,
+   "differ": 29,
+   "peak_gib": 5.81
+  },
+  {
+   "turn": 0,
+   "method": "full",
+   "slots": 32,
+   "guesses": null,
+   "seconds": 2.535567518999926,
+   "rounds": 53,
+   "differ": 29,
+   "peak_gib": 5.81
+  },
+  {
+   "turn": 0,
+   "method": "ordinary",
+   "slots": 16,
+   "guesses": null,
+   "seconds": 5.29951294600005,
+   "rounds": 674,
+   "differ": 21,
+   "peak_gib": 4.22
+  },
+  {
+   "turn": 0,
+   "method": "ordinary",
+   "slots": 16,
+   "guesses": null,
+   "seconds": 5.302141278000022,
+   "rounds": 674,
+   "differ": 21,
+   "peak_gib": 4.22
+  },
+  {
+   "turn": 0,
+   "method": "slots",
+   "slots": 16,
+   "guesses": null,
+   "seconds": 4.280304558000012,
+   "rounds": 481,
+   "differ": 21,
+   "peak_gib": 4.2
+  },
+  {
+   "turn": 0,
+   "method": "slots",
+   "slots": 16,
+   "guesses": null,
+   "seconds": 4.279441184999996,
+   "rounds": 481,
+   "differ": 21,
+   "peak_gib": 4.2
+  },
+  {
+   "turn": 0,
+   "method": "eagle3",
+   "slots": 16,
+   "guesses": 5,
+   "seconds": 2.7969068359999483,
+   "rounds": 127,
+   "differ": 25,
+   "peak_gib": 4.39
+  },
+  {
+   "turn": 0,
+   "method": "eagle3",
+   "slots": 16,
+   "guesses": 5,
+   "seconds": 2.7887078659999815,
+   "rounds": 127,
+   "differ": 25,
+   "peak_gib": 4.39
+  },
+  {
+   "turn": 0,
+   "method": "echodraft",
+   "slots": 16,
+   "guesses": 5,
+   "seconds": 2.762309092999999,
+   "rounds": 126,
+   "differ": 25,
+   "peak_gib": 4.37
+  },
+  {
+   "turn": 0,
+   "method": "echodraft",
+   "slots": 16,
+   "guesses": 5,
+   "seconds": 2.763358908999976,
+   "rounds": 126,
+   "differ": 25,
+   "peak_gib": 4.37
+  },
+  {
+   "turn": 0,
+   "method": "full",
+   "slots": 16,
+   "guesses": null,
+   "seconds": 2.6764646179999545,
+   "rounds": 96,
+   "differ": 25,
+   "peak_gib": 4.33
+  },
+  {
+   "turn": 0,
+   "method": "full",
+   "slots": 16,
+   "guesses": null,
+   "seconds": 2.6699937219999583,
+   "rounds": 96,
+   "differ": 25,
+   "peak_gib": 4.33
+  },
+  {
+   "turn": 1,
+   "method": "full",
+   "slots": 16,
+   "guesses": null,
+   "seconds": 2.668164131000026,
+   "rounds": 96,
+   "differ": 25,
+   "peak_gib": 4.33
+  },
+  {
+   "turn": 1,
+   "method": "full",
+   "slots": 16,
+   "guesses": null,
+   "seconds": 2.668069693999996,
+   "rounds": 96,
+   "differ": 25,
+   "peak_gib": 4.33
+  },
+  {
+   "turn": 1,
+   "method": "echodraft",
+   "slots": 16,
+   "guesses": 5,
+   "seconds": 2.7635626259999526,
+   "rounds": 126,
+   "differ": 25,
+   "peak_gib": 4.37
+  },
+  {
+   "turn": 1,
+   "method": "echodraft",
+   "slots": 16,
+   "guesses": 5,
+   "seconds": 2.7627695359999507,
+   "rounds": 126,
+   "differ": 25,
+   "peak_gib": 4.37
+  },
+  {
+   "turn": 1,
+   "method": "eagle3",
+   "slots": 16,
+   "guesses": 5,
+   "seconds": 2.795079538999971,
+   "rounds": 127,
+   "differ": 25,
+   "peak_gib": 4.39
+  },
+  {
+   "turn": 1,
+   "method": "eagle3",
+   "slots": 16,
+   "guesses": 5,
+   "seconds": 2.798652774999937,
+   "rounds": 127,
+   "differ": 25,
+   "peak_gib": 4.39
+  },
+  {
+   "turn": 1,
+   "method": "slots",
+   "slots": 16,
+   "guesses": null,
+   "seconds": 4.2780947420000075,
+   "rounds": 481,
+   "differ": 21,
+   "peak_gib": 4.2
+  },
+  {
+   "turn": 1,
+   "method": "slots",
+   "slots": 16,
+   "guesses": null,
+   "seconds": 4.2751786649999985,
+   "rounds": 481,
+   "differ": 21,
+   "peak_gib": 4.2
+  },
+  {
+   "turn": 1,
+   "method": "ordinary",
+   "slots": 16,
+   "guesses": null,
+   "seconds": 5.297457174999977,
+   "rounds": 674,
+   "differ": 21,
+   "peak_gib": 4.22
+  },
+  {
+   "turn": 1,
+   "method": "ordinary",
+   "slots": 16,
+   "guesses": null,
+   "seconds": 5.301204269999971,
+   "rounds": 674,
+   "differ": 21,
+   "peak_gib": 4.22
+  },
+  {
+   "turn": 1,
+   "method": "full",
+   "slots": 32,
+   "guesses": null,
+   "seconds": 2.5318035750000263,
+   "rounds": 53,
+   "differ": 29,
+   "peak_gib": 5.81
+  },
+  {
+   "turn": 1,
+   "method": "full",
+   "slots": 32,
+   "guesses": null,
+   "seconds": 2.5219106480000164,
+   "rounds": 53,
+   "differ": 29,
+   "peak_gib": 5.81
+  },
+  {
+   "turn": 1,
+   "method": "echodraft",
+   "slots": 32,
+   "guesses": 3,
+   "seconds": 2.485518301999946,
+   "rounds": 82,
+   "differ": 25,
+   "peak_gib": 5.68
+  },
+  {
+   "turn": 1,
+   "method": "echodraft",
+   "slots": 32,
+   "guesses": 3,
+   "seconds": 2.4811094000000367,
+   "rounds": 82,
+   "differ": 25,
+   "peak_gib": 5.68
+  },
+  {
+   "turn": 1,
+   "method": "eagle3",
+   "slots": 32,
+   "guesses": 3,
+   "seconds": 2.499604919000035,
+   "rounds": 82,
+   "differ": 25,
+   "peak_gib": 5.72
+  },
+  {
+   "turn": 1,
+   "method": "eagle3",
+   "slots": 32,
+   "guesses": 3,
+   "seconds": 2.4913250580000295,
+   "rounds": 82,
+   "differ": 25,
+   "peak_gib": 5.72
+  },
+  {
+   "turn": 1,
+   "method": "slots",
+   "slots": 32,
+   "guesses": null,
+   "seconds": 3.4011858989999837,
+   "rounds": 244,
+   "differ": 23,
+   "peak_gib": 5.47
+  },
+  {
+   "turn": 1,
+   "method": "slots",
+   "slots": 32,
+   "guesses": null,
+   "seconds": 3.3900902710000764,
+   "rounds": 244,
+   "differ": 23,
+   "peak_gib": 5.47
+  },
+  {
+   "turn": 1,
+   "method": "ordinary",
+   "slots": 32,
+   "guesses": null,
+   "seconds": 4.26654900799997,
+   "rounds": 378,
+   "differ": 23,
+   "peak_gib": 5.51
+  },
+  {
+   "turn": 1,
+   "method": "ordinary",
+   "slots": 32,
+   "guesses": null,
+   "seconds": 4.259938116999933,
+   "rounds": 378,
+   "differ": 23,
+   "peak_gib": 5.51
+  }
+ ]
+}

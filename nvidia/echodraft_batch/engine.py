@@ -3,7 +3,9 @@ tokens are counted, and the draft guesses again. A segment that ends is replaced
 import time
 
 import torch
+import torch.nn.functional as F
 
+from .eagle3 import Eagle3
 from .models import ENDS
 from .prompts import SHAPES, SINGLE, PromptGraphs, audio_tokens
 
@@ -25,7 +27,8 @@ class Engine:
         self.ids, self.position = zeros(slots, self.guesses + 1, dtype=torch.long), zeros(slots, dtype=torch.long)
         if self.draft:
             d = self.draft
-            self.keys, self.values = (zeros(slots, d.kv_heads, MEMORY, d.dim) for _ in range(2))
+            self.eagle3 = isinstance(d, Eagle3)
+            self.keys, self.values = (zeros(slots, d.kv_heads, LONGEST if self.eagle3 else MEMORY, d.dim) for _ in range(2))
             self.mask = zeros(slots, 1, d.heads // d.kv_heads, MEMORY, dtype=torch.bool)
             self.mask[..., 0] = True  # an empty slot must see something, or its softmax is undefined
         self.host = [torch.zeros(slots, self.guesses + 1, dtype=torch.long).pin_memory(),
@@ -47,13 +50,39 @@ class Engine:
         chosen, last, kept = self.t.verify(self.ids, self.position, keys, values, seen, self.draft.keep if self.draft else ())
         accepted = (self.ids[:, 1:] == chosen[:, :-1]).long().cumprod(1).sum(1)
         token = chosen.gather(1, accepted[:, None])[:, 0]
-        self.position.add_(accepted + 1).clamp_(max=LONGEST - self.guesses - 2)
-        if self.draft:
+        if self.draft and self.eagle3:
+            self.ids[:, 1:] = self.guess_eagle3(chosen, accepted, kept, min(seen + self.guesses, LONGEST))
+        self.position.add_(accepted + 1).clamp_(max=LONGEST - 2 * self.guesses - 2)
+        if self.draft and not self.eagle3:
             row = torch.arange(self.slots, device="cuda")
             states = torch.stack([last[row, accepted], *(kept[layer][row, accepted] for layer in self.draft.middle)], 1)
             self.ids[:, 1:] = self.draft.guess(states, token, self.position, self.keys, self.values, self.mask, self.guesses)
         self.ids[:, 0] = token
         return chosen, accepted
+
+    def guess_eagle3(self, chosen, accepted, kept, seen):
+        """Store the draft's keys and values of the tokens the target has just read, then guess on from the last accepted
+        one. Rows after it are wrong, but the guesses overwrite them or the mask hides them."""
+        d, t, (slots, n) = self.draft, self.t, chosen.shape
+        at = self.position[:, None] + torch.arange(n, device="cuda")
+        hidden = d.fuse([kept[layer].reshape(slots * n, -1) for layer in d.keep])
+        joined = d.join(F.embedding(chosen.view(-1), t.words), hidden)
+        index = at[:, None, :, None].expand(slots, d.kv_heads, n, d.dim)
+        for cache, new in zip((self.keys, self.values), d.keys_values(joined, at.view(-1))):
+            cache.scatter_(2, index, new.reshape(slots, n, d.kv_heads, d.dim).transpose(1, 2))
+        row = torch.arange(slots, device="cuda")
+        pick, position = row * n + accepted, self.position + accepted
+        cells = torch.arange(seen, device="cuda")[None]
+
+        def write(j, k, v):
+            if j:
+                where = (position + j)[:, None, None, None].expand(slots, d.kv_heads, 1, d.dim)
+                self.keys.scatter_(2, where, k[:, :, None])
+                self.values.scatter_(2, where, v[:, :, None])
+            mask = (cells <= (position + j)[:, None])[:, None, None].repeat(1, 1, d.heads // d.kv_heads, 1)
+            return self.keys[:, :, :seen], self.values[:, :, :seen], mask
+
+        return d.guess(hidden[pick], joined[pick], position, write, self.guesses)
 
     def load(self, slot, segment):
         n = segment["length"]
@@ -61,8 +90,10 @@ class Engine:
         if self.draft:
             n = segment["audio"]
             self.keys[slot, :, :n], self.values[slot, :, :n] = segment["keys"], segment["values"]
-            self.mask[slot], self.ids[slot, 1:] = False, segment["guesses"]
-            self.mask[slot, :, :, :n] = True
+            self.ids[slot, 1:] = segment["guesses"]
+            if not self.eagle3:
+                self.mask[slot] = False
+                self.mask[slot, :, :, :n] = True
 
     @torch.inference_mode()
     def transcribe(self, audios, refill=True):

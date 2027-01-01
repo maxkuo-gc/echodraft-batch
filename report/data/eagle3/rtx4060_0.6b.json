@@ -1,0 +1,546 @@
+{
+ "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "card_gib": 7.99560546875,
+ "torch": "2.9.1+cu128",
+ "model": "Qwen/Qwen3-ASR-0.6B",
+ "ids": [
+  [
+   "ls-test-other",
+   "test-other-6938-70848-0024"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8463-294828-0003"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1580-141084-0016"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7176-88083-0022"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000496"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-4992-23283-0008"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2094-142345-0059"
+  ],
+  [
+   "ami-en",
+   "ami-en-001455"
+  ],
+  [
+   "ami-en",
+   "ami-en-001945"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000511"
+  ],
+  [
+   "ls-test-other",
+   "test-other-6432-63722-0028"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000858"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000724"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0766W0166"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000025"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-4446-2273-0016"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0915W0314"
+  ],
+  [
+   "ami-en",
+   "ami-en-001535"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000037"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000129"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3080-5032-0024"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-3575-170457-0056"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8461-278226-0004"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-4507-16021-0049"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001177"
+  ],
+  [
+   "ls-test-other",
+   "test-other-8280-266249-0000"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3764-168670-0051"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2414-128292-0012"
+  ],
+  [
+   "ami-en",
+   "ami-en-001622"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0767W0190"
+  ],
+  [
+   "ami-en",
+   "ami-en-001409"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000079"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0915W0220"
+  ],
+  [
+   "ami-en",
+   "ami-en-002034"
+  ],
+  [
+   "ami-en",
+   "ami-en-001909"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2609-157645-0004"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0907W0210"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000136"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0769W0395"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-6829-68771-0019"
+  ],
+  [
+   "ami-en",
+   "ami-en-001800"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000024"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1580-141084-0000"
+  ],
+  [
+   "ls-test-other",
+   "test-other-2609-156975-0027"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8224-274381-0012"
+  ],
+  [
+   "ls-test-other",
+   "test-other-7975-280084-0014"
+  ],
+  [
+   "ls-test-other",
+   "test-other-4350-10919-0004"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000154"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000362"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000035"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000064"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000497"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000195"
+  ],
+  [
+   "ls-test-other",
+   "test-other-7975-280057-0010"
+  ],
+  [
+   "ami-en",
+   "ami-en-001857"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0913W0169"
+  ],
+  [
+   "ami-en",
+   "ami-en-001568"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-7021-85628-0007"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000158"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0768W0494"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000887"
+  ],
+  [
+   "ami-en",
+   "ami-en-002085"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2300-131720-0000"
+  ],
+  [
+   "ami-en",
+   "ami-en-002130"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000413"
+  ],
+  [
+   "ami-en",
+   "ami-en-001600"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3080-5040-0026"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0914W0222"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000846"
+  ],
+  [
+   "ami-en",
+   "ami-en-001454"
+  ],
+  [
+   "ami-en",
+   "ami-en-001828"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000417"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0908W0146"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-2300-131720-0029"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000018"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0767W0194"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3997-182399-0000"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000072"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0904W0422"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-1320-122617-0010"
+  ],
+  [
+   "ami-en",
+   "ami-en-001678"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0905W0282"
+  ],
+  [
+   "ls-test-other",
+   "test-other-3080-5032-0022"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000149"
+  ],
+  [
+   "ls-test-other",
+   "test-other-4294-14317-0004"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000180"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0906W0146"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000935"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0770W0285"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000405"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001100"
+  ],
+  [
+   "meet-aishell4-test",
+   "meet-aishell4-test-000055"
+  ],
+  [
+   "aishell1-test",
+   "aishell1-BAC009S0902W0181"
+  ],
+  [
+   "ls-test-clean",
+   "test-clean-8555-284449-0006"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-001301"
+  ],
+  [
+   "meet-alimeeting",
+   "meet-alimeeting-000788"
+  ]
+ ],
+ "settings": {
+  "slots 1x7": {
+   "seconds": [
+    7.2677688369985844,
+    7.279229914001917,
+    7.292158252999798,
+    7.289688851000392
+   ],
+   "rounds": 571,
+   "slots_in_use": 1.0,
+   "peak_gib": 2.232421875,
+   "in_use_gib": 3.46826171875,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false
+  },
+  "eagle3 1x5": {
+   "seconds": [
+    7.44684217699978,
+    7.438962954001909,
+    7.4530587080007535,
+    7.455184157999611
+   ],
+   "rounds": 637,
+   "slots_in_use": 1.0,
+   "peak_gib": 2.248046875,
+   "in_use_gib": 3.48388671875,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false
+  },
+  "slots 2x7": {
+   "seconds": [
+    3.9443525370006682,
+    3.932062694002525,
+    3.919420441001421,
+    3.922144833999482
+   ],
+   "rounds": 288,
+   "slots_in_use": 1.9826388888888888,
+   "peak_gib": 2.828125,
+   "in_use_gib": 4.09912109375,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false
+  },
+  "eagle3 2x7": {
+   "seconds": [
+    4.074548302000039,
+    4.095579524000641,
+    4.043386309000198,
+    4.073935743999755
+   ],
+   "rounds": 290,
+   "slots_in_use": 1.9793103448275862,
+   "peak_gib": 2.85546875,
+   "in_use_gib": 4.14990234375,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false
+  },
+  "slots 4x7": {
+   "seconds": [
+    2.654687719001231,
+    2.6488637030015525,
+    2.6564054830014356,
+    2.639257833998272
+   ],
+   "rounds": 147,
+   "slots_in_use": 3.9047619047619047,
+   "peak_gib": 3.048828125,
+   "in_use_gib": 4.31982421875,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false
+  },
+  "eagle3 4x7": {
+   "seconds": [
+    2.7269266920011432,
+    2.721226786998159,
+    2.7209653460013214,
+    2.7115928169987455
+   ],
+   "rounds": 148,
+   "slots_in_use": 3.9054054054054053,
+   "peak_gib": 3.076171875,
+   "in_use_gib": 4.37060546875,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false
+  },
+  "slots 8x7": {
+   "seconds": [
+    2.0093743139987055,
+    1.9967080509995867,
+    1.99674312299976,
+    1.9948652610000863
+   ],
+   "rounds": 76,
+   "slots_in_use": 7.552631578947368,
+   "peak_gib": 3.423828125,
+   "in_use_gib": 4.69482421875,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false
+  },
+  "eagle3 8x6": {
+   "seconds": [
+    2.0439514099998632,
+    2.0287869580024562,
+    2.041452991001279,
+    2.0218138359996374
+   ],
+   "rounds": 80,
+   "slots_in_use": 7.6,
+   "peak_gib": 3.458984375,
+   "in_use_gib": 4.74560546875,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false
+  },
+  "slots 16x5": {
+   "seconds": [
+    1.762334782997641,
+    1.7430139099997177,
+    1.745247771999857,
+    1.7261753620005038
+   ],
+   "rounds": 45,
+   "slots_in_use": 14.444444444444445,
+   "peak_gib": 4.08203125,
+   "in_use_gib": 5.35107421875,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false
+  },
+  "eagle3 16x4": {
+   "seconds": [
+    1.7706354649999412,
+    1.749572666001768,
+    1.7719776250014547,
+    1.753213849999156
+   ],
+   "rounds": 48,
+   "slots_in_use": 14.8125,
+   "peak_gib": 4.083984375,
+   "in_use_gib": 5.35302734375,
+   "fits": true,
+   "texts_differ": null,
+   "failed": false
+  }
+ },
+ "draft": "Maxkuo/Qwen3-ASR-0.6B-EchoDraft",
+ "eagle3": "Maxkuo/Qwen3-ASR-0.6B-eagle3-postnorm"
+}

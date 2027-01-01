@@ -107,7 +107,7 @@ class PromptReader:
 
     def __init__(self, target):
         self.t = target
-        self.prefix = []
+        self.prefix, self.draft = [], None
 
         def store(_, k, v):
             self.prefix.append((k, v))
@@ -125,7 +125,7 @@ class PromptReader:
             ids = t.tokenizer.build_prompt_tokens(f.shape[0])[start:]
             rows.append(mx.concatenate([f, t.embed(mx.array(ids[f.shape[0] :]))]))
             cuts.append(cuts[-1] + len(ids))
-        x = mx.concatenate(rows)[None]
+        x = embedded = mx.concatenate(rows)[None]
         spans = list(zip(cuts, cuts[1:]))
         last = mx.array([b - 1 for _, b in spans])
         n = x.shape[1]
@@ -168,4 +168,7 @@ class PromptReader:
         first = t.choose(x)
         out = [dict(keys=ks, values=vs, length=start + e - s, last=x[j], kept=[z[0, s:e] for z in kept], audio=f.shape[0])
                for j, ((s, e), (ks, vs), f) in enumerate(zip(spans, cache, features))]
+        if self.draft is not None:  # EAGLE-3 reads the whole prompt
+            for segment, extra in zip(out, self.draft.read_prompts(embedded, kept, spans, first)):
+                segment.update(extra)
         return out, first

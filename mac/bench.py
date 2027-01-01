@@ -18,6 +18,7 @@ import soundfile as sf
 
 from echodraft_batch import static_batch
 from echodraft_batch.ane_encoder import NeuralEngineEncoder
+from echodraft_batch.eagle3 import Eagle3
 from echodraft_batch.engine import Engine
 from echodraft_batch.models import EchoDraft, Target
 
@@ -34,6 +35,9 @@ def main():
     p.add_argument("--model", required=True)
     p.add_argument("--draft", required=True)
     p.add_argument("--vocab")
+    p.add_argument("--eagle3", help="folder of an EAGLE-3 head for the same model: compare the two drafts instead of ordinary batching")
+    p.add_argument("--eagle3-guesses", nargs="+", help="slots x guesses, for example 1x7 12x4; several per batch size to choose from")
+    p.add_argument("--min-rest", type=float, default=20)
     p.add_argument("--ane")
     p.add_argument("--ane-python")
     p.add_argument("--batch", type=int, nargs="+", default=[1, 2, 4, 8, 12])
@@ -47,6 +51,7 @@ def main():
     a = p.parse_args()
     assert max(a.batch) <= 32, "at most 32 slots"
     assert not a.ane or a.ane_python, "--ane also needs --ane-python, an interpreter with coremltools"
+    assert bool(a.eagle3) == bool(a.eagle3_guesses), "--eagle3 and --eagle3-guesses go together, for example 1x7 12x4"
 
     root, groups = Path(a.segments).parent, {}
     for line in open(a.segments):
@@ -68,7 +73,15 @@ def main():
     mx.set_cache_limit(256 * 2**20)
 
     pairs = []
-    for b in a.batch:
+    if a.eagle3:
+        other = Engine(target, Eagle3(a.eagle3, target, a.vocab), ane)
+        for b in a.batch:
+            runs = {f"slots {b}": lambda b=b: with_ane.transcribe(audio, b, guesses_for(b))}
+            for slots, k in (map(int, s.split("x")) for s in a.eagle3_guesses):
+                if slots == b:
+                    runs[f"eagle3 {b}x{k}"] = lambda b=b, k=k: other.transcribe(audio, b, k)
+            pairs.append(runs)
+    for b in [] if a.eagle3 else a.batch:
         runs = {f"static {b}": lambda b=b: static_batch.transcribe(target, audio, b),
                 f"slots {b}": lambda b=b: with_ane.transcribe(audio, b, guesses_for(b))}
         if b in (min(a.batch), max(a.batch)):  # what the draft and the Neural Engine contribute
@@ -97,7 +110,7 @@ def main():
             random.Random(f"{rep}{names[0]}").shuffle(names)
             for name in names:
                 mx.clear_cache()
-                time.sleep(max(20, a.rest * last))
+                time.sleep(max(a.min_rest, a.rest * last))
                 tokens, stats = runs[name]()
                 last = stats["seconds"]
                 assert ane is None or ane.process.poll() is None, "the Neural Engine worker stopped"

@@ -58,6 +58,29 @@ RTX 4060 Laptop GPU:
 
 The Mac engine has since gained two changes, separate attention for long and short segments and decoding while the Neural Engine is still encoding, so EchoDraft differs slightly from the first table. With short Taiwanese Mandarin segments, 12 at a time on the M5, EchoDraft-Full is 2% to 6% slower than EchoDraft.
 
+### EAGLE-3
+
+EAGLE-3 with post-norm ([0.6B](https://huggingface.co/Maxkuo/Qwen3-ASR-0.6B-eagle3-postnorm), [1.7B](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-eagle3-postnorm)) can take the place of EchoDraft in the same engine, for comparison. On the six test sets it makes batches 1.8 to 2.7 times as fast as ordinary batching of the same size. EchoDraft is 3% to 8% faster on the M5 and 1% to 6% faster on the RTX 4060; on the Taiwanese Mandarin segments the two differ by 0% to 4%.
+
+### Larger batches
+
+Speedups over ordinary batching of the same size on an NVIDIA A10 with 24 GB. "Slots only" uses no draft.
+
+| Segments decoded together | 1 | 8 | 16 | 32 | 64 |
+|---|---|---|---|---|---|
+| 0.6B Slots only | — | 1.21x | 1.24x | 1.26x | 1.27x |
+| 0.6B EAGLE-3 | 2.16x | 2.18x | 1.90x | 1.71x | 1.58x |
+| 0.6B EchoDraft | 2.21x | 2.19x | 1.92x | **1.72x** | **1.60x** |
+| 0.6B EchoDraft-Full | **3.58x** | **2.50x** | **1.99x** | 1.68x | 1.56x |
+| 1.7B Slots only | — | 1.24x | 1.26x | 1.28x | 1.28x |
+| 1.7B EAGLE-3 | 2.35x | 2.21x | 1.94x | 1.71x | 1.51x |
+| 1.7B EchoDraft | 2.47x | 2.31x | 1.98x | **1.74x** | 1.53x |
+| 1.7B EchoDraft-Full | **4.33x** | **2.82x** | **2.15x** | 1.73x | **1.54x** |
+
+With more segments the encoder and the prompts, which a draft cannot shorten, take most of the time, and the drafts move closer. On an A100, 1.7B reaches 1.54x with 64 segments and 1.37x with 128. One recording on which Qwen does not stop was left out there; with it, the values are 1.29x and 1.12x.
+
+### Text and data
+
 The text can differ slightly from ordinary batching, because verifying several tokens at once rounds numbers differently. The [report](https://huggingface.co/spaces/Maxkuo/echodraft-batch) has the details of the measurements, and `report/data` has every run.
 
 ## Try it
@@ -101,7 +124,7 @@ uv venv --python 3.12 && uv pip install --torch-backend=auto torch==2.9.1 qwen-a
 
 In `nvidia/`, use `--model Qwen/Qwen3-ASR-1.7B` and install two more packages first: `uv pip install numba threadpoolctl`.
 
-`bench.py` in each folder repeats the measurements on your own segments, and `bench_full.py` those with EchoDraft-Full.
+`bench.py` in each folder repeats the measurements on your own segments, and `bench_full.py` those with EchoDraft-Full. To compare with EAGLE-3, pass its folder to `bench.py` with `--eagle3`, and the slots and guesses to try with `--eagle3-slots 1x7 16x5` on NVIDIA or `--eagle3-guesses 1x7 12x4` on the Mac. `nvidia/bench_large.py` measures all methods with many segments at a time; it needs numba and threadpoolctl and, for 64 slots, a card with 24 GB.
 
 ## How it works
 
@@ -113,16 +136,17 @@ In `nvidia/`, use `--model Qwen/Qwen3-ASR-1.7B` and install two more packages fi
 | Folder | Contents |
 |---|---|
 | `mac/` | MLX and Core ML: `echodraft_batch/`, `ane/`, `transcribe.py`, `bench.py`, `bench_full.py` |
-| `nvidia/` | PyTorch and Triton: `echodraft_batch/`, `transcribe.py`, `bench.py`, `bench_full.py` |
+| `nvidia/` | PyTorch and Triton: `echodraft_batch/`, `transcribe.py`, `bench.py`, `bench_full.py`, `bench_large.py` |
 | `calibration/` | How often tokens of EchoDraft-Full are right at a given probability, for each model size |
 | `vocab/` | The 32,768 tokens the draft picks from, for each model size |
-| `report/` | Every measurement, a script that summarizes the M5 runs, and the one that draws the figures |
+| `report/` | Every measurement, a script that summarizes the M5 runs, one for EAGLE-3 and the larger batches (`tables.py`), and the one that draws the figures |
 
 ## Limits
 
 - Greedy decoding, segments of up to 30 seconds.
+- A recording on which Qwen does not stop is decoded up to 256 tokens on NVIDIA. At the end of a queue a large batch then waits for it, and a draft does not help.
 - All recordings are available from the start. With requests that arrive over time, the slots are not always full and the gain is smaller.
-- The numbers of slots and guesses were chosen on an M5 and an RTX 4060 Laptop GPU and should be measured again on other hardware: `nvidia/bench.py --slots` compares settings, and on the Mac the limit is `ROWS` in `mac/bench.py`.
+- The numbers of slots and guesses were chosen on an M5 and an RTX 4060 Laptop GPU and should be measured again on other hardware: `nvidia/bench.py --slots` compares settings, `nvidia/bench_large.py` searches for the number of guesses, and on the Mac the limit is `ROWS` in `mac/bench.py`.
 - It is not a plugin for vLLM or transformers.
 
 ## License

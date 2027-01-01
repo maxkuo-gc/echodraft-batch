@@ -6,6 +6,8 @@ row or cell at the end."""
 import torch
 import torch.nn.functional as F
 
+from .eagle3 import Eagle3
+
 # (segments, positions of the longest one, tokens of the whole group). Segments are at most 30 seconds, 390 audio tokens.
 SHAPES = tuple((segments, longest, tokens)
                for segments, longest in ((24, 64), (16, 96), (16, 128), (12, 192), (8, 288), (6, 416))
@@ -86,7 +88,9 @@ class PromptGraphs:
             after_to_row=fill([torch.arange(self.tail) + s + c for c, s in zip(counts, starts)], segments * self.tail, tokens),
             row_to_grid=fill([torch.arange(n) + i * cells for i, n in enumerate(lengths)], tokens, segments * cells),
             position=fill([torch.arange(n) + self.start for n in lengths], tokens, 0),
-            last_row=fill([torch.tensor([s + n - 1]) for s, n in zip(starts, lengths)], segments, 0))
+            last_row=fill([torch.tensor([s + n - 1]) for s, n in zip(starts, lengths)], segments, 0),
+            last_to_row=fill([torch.tensor([s + n - 1]) for s, n in zip(starts, lengths)], segments, tokens),
+            first_row=fill([torch.tensor([s]) for s in starts], segments, 0))
 
     def body(self, x, shape):
         """Everything after the convolutions. Returns the first token of each segment, and the draft's memory and guesses."""
@@ -120,7 +124,7 @@ class PromptGraphs:
         cache[:, :, :, :, : self.start] = t.prefix
         causal = torch.ones(longest, self.start + longest, dtype=torch.bool, device="cuda").tril(self.start)
         causal = causal.repeat(share, 1)[None, None]
-        end, kept = x["counts"] + self.tail - 1, {}
+        end, kept, embedded = x["counts"] + self.tail - 1, {}, h
         for i in range(len(t.layers)):
             q, k, v = t.queries_keys_values(i, h, x["position"])
             cache[i, 0, :, :, self.start :] = to_grid(k.flatten(1), where, longest, t.kv_heads)
@@ -143,11 +147,41 @@ class PromptGraphs:
             return first, None, None, None
 
         d = self.draft
+        if isinstance(d, Eagle3):
+            return first, *self.eagle3(x, shape, embedded, [kept[i] for i in d.keep], first, end + self.start, to_grid)
         keys, values = d.memory(kept[d.memory_layer], x["position"])
         keys, values = (to_grid(z.flatten(1), where, longest, d.kv_heads)[:, :, :cells] for z in (keys, values))
         states = torch.stack([last, *(kept[layer][x["last_row"]] for layer in d.middle)], 1)
         mask = used.expand(segments, 1, d.heads // d.kv_heads, cells)
         return first, keys, values, d.guess(states, first, end + 1 + self.start, keys, values, mask, self.guesses)
+
+    def eagle3(self, x, shape, embedded, aux, first, position, to_grid):
+        """Keys and values of the whole prompt for the draft's own layer, and its first guesses. position: of the last token."""
+        d, t, (segments, longest, _) = self.draft, self.t, shape
+        following = torch.cat([embedded[1:], embedded[:2]])  # one spare row at the end
+        following = following.index_copy_(0, x["last_to_row"], F.embedding(first, t.words))[:-1]
+        hidden = d.fuse(aux)
+        joined = d.join(following, hidden)
+        cells = self.start + longest
+        keys, values = (torch.zeros(segments, d.kv_heads, cells + self.guesses - 1, d.dim, dtype=torch.bfloat16, device="cuda")
+                        for _ in range(2))
+        before = d.keys_values(d.join(embedded[x["first_row"]], d.prefix_last.expand(segments, -1)),
+                               torch.full((segments,), self.start - 1, device="cuda"))
+        for grid, shared, one, rows in zip((keys, values), d.prefix, before, d.keys_values(joined, x["position"])):
+            grid[:, :, : self.start - 1], grid[:, :, self.start - 1] = shared, one
+            grid[:, :, self.start : cells] = to_grid(rows.flatten(1), x["row_to_grid"], longest, d.kv_heads)
+        seen = torch.arange(cells + self.guesses - 1, device="cuda")[None] <= position[:, None]
+        mask = seen[:, None, None].repeat(1, 1, d.heads // d.kv_heads, 1)
+
+        def write(j, k, v):  # guessed tokens go behind the grid; their positions are in the rotation
+            nonlocal mask
+            if j:
+                keys[:, :, cells + j - 1], values[:, :, cells + j - 1] = k, v
+                mask = mask.clone()
+                mask[..., cells + j - 1] = True
+            return keys, values, mask
+
+        return keys, values, d.guess(hidden[x["last_row"]], joined[x["last_row"]], position, write, self.guesses)
 
     def groups(self, counts):
         """Group segments from long to short, so that lengths in a group are similar. Returns [(shape, segment numbers)]."""
@@ -207,6 +241,7 @@ class PromptGraphs:
             length = self.start + c + self.tail
             segment = dict(cache=inputs["cache"][:, :, i, :, :length].clone(), length=length, token=first[i], host=(host, done, i))
             if self.guesses:
-                segment.update(audio=c, keys=keys[i, :, :c].clone(), values=values[i, :, :c].clone(), guesses=guesses[i])
+                size = length if isinstance(self.draft, Eagle3) else c
+                segment.update(audio=size, keys=keys[i, :, :size].clone(), values=values[i, :, :size].clone(), guesses=guesses[i])
             out.append(segment)
         return out

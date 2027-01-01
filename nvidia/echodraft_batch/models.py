@@ -80,11 +80,12 @@ class Target:
         return (hidden @ self.words.T).argmax(-1)
 
     @torch.inference_mode()
-    def read_prefix(self):
+    def read_prefix(self, keep=None):
         """Keys and values of the tokens before the audio, the same for every segment: (layers, 2, 1, kv_heads, n, dim)."""
         n = len(self.before)
         x, position = F.embedding(self.before, self.words), torch.arange(n, device="cuda")
         out = torch.empty(len(self.layers), 2, 1, self.kv_heads, n, self.dim, dtype=torch.bfloat16, device="cuda")
+        kept = []
         for i in range(len(self.layers)):
             q, k, v = self.queries_keys_values(i, x, position)
             out[i, 0, 0], out[i, 1, 0] = k.transpose(0, 1), v.view(n, self.kv_heads, self.dim).transpose(0, 1)
@@ -92,7 +93,9 @@ class Target:
             mask = torch.ones(n, n, dtype=torch.bool, device="cuda").tril().repeat(self.heads // self.kv_heads, 1)
             y = F.scaled_dot_product_attention(q, out[i, 0], out[i, 1], attn_mask=mask)
             x = self.finish_layer(i, x, y.reshape(self.heads, n, self.dim).transpose(0, 1).reshape(n, -1))
-        return out
+            if keep and i + 1 in keep:
+                kept.append(x)
+        return (out, kept) if keep else out
 
     def verify(self, ids, position, keys, values, seen, keep):
         """Run (slots, n) new tokens, the first of each slot at position (slots,). Their keys and values are written to
